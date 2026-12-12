@@ -929,7 +929,7 @@ function shot(p,aspect,read,turn,tile){
  const pitch=m(m(.936,.248,move)+settle*(portrait?.319:.131),1.488,read);
  const yaw=m(-.209+.671*cue(p,.01,.415)-.462*cue(p,.4,1)+turn,0,read);
  const d=m(17+move*1.8,17,read);
- const width=m(9.75,portrait?18.42:16.78,settle)+1.82*Math.sin(Math.PI*move);
+ const width=m(9.75,portrait?18.42:18.96,settle)+1.82*Math.sin(Math.PI*move);
  const height=m(8.26,finalHeight,settle)+2.24*cue(p,0,.27)-.48*cue(p,.31,.51)-1.76*settle+.6*cue(p,.415,.615)*(1-settle)+settle*(.42+Math.abs(turn)*1.42);
  const span=m(Math.max(height,width/aspect),Math.max(7.45,15.55/aspect),read);
  const y=m(.73+rise*1.81-settle*.38+.73*cue(p,.126,.264)*(1-cue(p,.264,.39)),.21,read);
@@ -2111,7 +2111,7 @@ function makeLetter(world,k,art){
    if(side)wings.push({parent,side});
    const width=side?3.6:7.2,x=side*1.8,y=side?-.024:0;
    box(parent,'#d6b685',x,y-.012,1.384,width-.012,.024,2.763);
-   const g=new T.PlaneGeometry(width-.011,2.766),uv=g.attributes.uv;
+   const g=new T.PlaneGeometry(width,2.77),uv=g.attributes.uv;
    for(let j=0;j<uv.count;j++)uv.setXY(j,([0,.25,.75][side+1]+uv.getX(j)*(side?.25:.5)),(uv.getY(j)+1-i)*.5);
    const patch=obj(parent,g,art.sheet,x,y+.001,1.385,false);patch.rotation.x=-PI/2;
    pages.push(patch);
@@ -2605,7 +2605,7 @@ function advance(s,fraction){
  if(!s.speed){
   if(s.ambient){
    s.t+=fraction*7.4;
-   if(s.t>=7.4||s.reading)s.ambient=false
+   if(s.t>=7.4||s.reading){s.t=7.4;s.ambient=false}
   }
   return
  }
