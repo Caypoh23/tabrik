@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UCqAAr+lAlev1dbGZa94BIgTm820H9U2FRPmWYphA7M='; connect-src 'self'; worker-src blob:; img-src data: blob: 'self'; font-src 'self' data:; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="card" content=""><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#faf8f3">
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-0jk+03WoXSkLkS7xrwrs+VhFmkt+VjVglMHFS5XhwHU='; connect-src 'self'; worker-src blob:; img-src data: blob: 'self'; font-src 'self' data:; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="card" content=""><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#faf8f3">
 <title>Tabrik · Объёмные открытки</title>
 <meta name="description" content="Интерактивное демо Tabrik. Выберите объёмную открытку, напишите пожелание и посмотрите анимацию.">
 <meta property="og:type" content="website"><meta property="og:title" content="Tabrik · Объёмные открытки">
@@ -187,7 +187,7 @@ small{color:var(--muted)}.providers{display:flex;gap:12px;margin:12px 0 24px}.pr
 .theatreBar{position:absolute;inset:0 0 auto;justify-content:space-between;pointer-events:none;padding:max(12px,env(safe-area-inset-top)) var(--side) 32px;background:linear-gradient(#0c090cc7,transparent);z-index:3}
 .theatreBar>*{pointer-events:auto}.wordmark{color:#fff4de;font-size:29px}
 .sceneLabel{position:absolute;left:50%;transform:translateX(-50%);gap:9px;font:400 22px/1.1 Georgia,serif;letter-spacing:-.03em;white-space:nowrap}
-.sceneLabel button,.tool,.barBack,.theatre .lang,.cardToggle,.readAction,.gold{min-height:44px;border-radius:9px;font:510 15px/1.15 Onest,Arial,sans-serif;letter-spacing:-.015em;white-space:nowrap}
+.sceneLabel button,.tool,.barBack,.theatre .lang,.editAction,.cardToggle,.readAction,.gold{min-height:44px;border-radius:9px;font:510 15px/1.15 Onest,Arial,sans-serif;letter-spacing:-.015em;white-space:nowrap}
 .theatre .lang{padding:0 8px;gap:6px;font-size:14px}
 .barBack{gap:9px}.barBack:hover,.wordmark:hover{color:var(--light)}
 .stageNav{gap:10px}
@@ -201,14 +201,17 @@ small{color:var(--muted)}.providers{display:flex;gap:12px;margin:12px 0 24px}.pr
 .theatre.rotated .rotateHelp,.theatre.closed .rotateHelp{display:none}
 .controls{position:absolute;inset:auto 0 0;justify-content:center;height:calc(var(--bar) + var(--foot));padding:0 var(--side) var(--foot);border-top:1px solid #fff2;z-index:2}
 .playerActions{gap:10px}
-.gold,.readAction,.cardToggle{padding:0 19px;min-height:46px;gap:9px}
+.gold,.editAction,.readAction,.cardToggle{padding:0 19px;min-height:46px;gap:9px}
 .readAction,.cardToggle{border:1px solid #fff3;background:#fff1}
 .readAction:hover,.cardToggle:hover{background:#ffffff24}
 .gold,.closed .cardToggle{background:#f7dfb5;color:#211819;font-weight:610}
 .gold:hover,.closed .cardToggle:hover{background:#ffebc9}
 .closed .cardToggle{min-width:184px}
 .playerActions:not(:has(.gold)){max-width:355px}
-.mobileLetter,.closed .playerActions>:not(.cardToggle){display:none}
+.mobileLetter,.closed .playerActions>:not(.cardToggle,.editAction){display:none}
+.editAction{background:#fff8ec1a;color:var(--light);border:1px solid #ffe3b06b}
+.editAction:hover{background:#fff8ec2e}
+.closed .draftActions .cardToggle{min-width:130px}
 .reading #playhouse{cursor:zoom-out}
 @media(max-width:760px){
  .theatre{--bar:72px;--side:14px}.theatreBar{padding-top:max(9px,env(safe-area-inset-top))}
@@ -636,6 +639,66 @@ body{--ink:#272435;--red:#96344a;--paper:#fcf8f0;--muted:#635b62;--line:#e4dbd0;
  .payment .pad h2{margin-bottom:6px}
  .payment .pad .planRows{margin:9px 0}
  .payment .pad .order{margin:5px 0 7px}
+}
+
+.headingLabel .headingFont{display:inline-flex;align-items:center;gap:5px;margin-left:auto;margin-right:8px;color:var(--red);font:500 16px Georgia,serif;position:relative;border-bottom:1px dotted #8d34533b}
+.headingFont select{cursor:pointer;appearance:none;background:transparent;font:550 13px Onest,Arial;color:inherit;border:0;padding:4px 16px 4px 0;min-height:29px}
+.headingFont svg{position:absolute;right:0;pointer-events:none}
+.headingFont option{font-size:16px;background:white;color:var(--ink)}
+.editor .sheet #heading,.paperWish strong,.reading .mobileLetter strong:first-child{font:400 calc(24px * var(--title-scale))/1.16 var(--title-face);color:#702424}
+.editor .sheet #heading{font-size:max(17px,calc(22px * var(--title-scale)));height:44px;padding-block:5px}
+.reading .mobileLetter strong:first-child{font-size:calc(31px * var(--title-scale))}
+.reading .mobileLetter strong+strong{font:inherit;font-family:var(--script-face);color:var(--script-ink)}
+ .payment .editOrder{margin-left:auto;flex:none;font-size:14px;border-radius:8px;padding:0 12px;background:#8b274111}
+.payment .editOrder:hover{background:#8b274122}
+@media(max-width:620px){
+ .draftActions{width:100%;justify-content:center;gap:5px}
+ .draftActions>button{flex:1;min-width:0;min-height:52px;padding:4px 2px;flex-direction:column;gap:4px;font-size:13px}
+ .draftActions .cardToggle svg,.draftActions .readAction svg,.draftActions .gold svg{display:block;width:18px;height:18px}
+ .closed .draftActions button{max-width:148px}
+ .closed .draftActions .editAction,.closed .draftActions .cardToggle{flex-direction:row}
+}
+@media(max-width:376px){
+ .draftActions>button{font-size:11.5px}
+ .draftActions .shareButton{flex:1.16}
+}
+
+.payment .pad .order{gap:10px}
+.payment .pad .order small{max-width:235px}
+.payment .pad h2{margin-right:38px}
+.privateSettings{margin:2px 0;border-block:1px solid var(--line)}
+.privateSettings small{display:block;font-weight:400;font-size:13px}
+.lockLabel,#accountChoice{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lockLabel{min-height:58px;cursor:pointer}
+.lockLabel b{font-size:15px;font-weight:570}
+.lockLabel input{appearance:none;padding:3px;margin:0;flex:none;width:46px;height:28px;border:none;border-radius:20px;background:#cdc6be;cursor:pointer}
+.lockLabel input:after{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #49342b44;transition:transform .18s}
+.lockLabel input:checked{background:var(--red)}
+.lockLabel input:checked:after{transform:translateX(18px)}
+#authorCode{padding-bottom:13px}
+#authorCode .digits{margin:5px 0;width:100%;max-width:235px;height:46px}
+.digits{text-align:center;font-size:22px;letter-spacing:.23em;font-variant-numeric:tabular-nums}
+#accountChoice{font-size:14px;margin-top:4px}
+#accountChoice button{flex:none}
+#accountChoice[hidden],#authorCode[hidden]{display:none}
+.payment .pad .total{border:0;padding:0}
+.accessBox{background:var(--paper);max-width:min(92vw,435px);text-align:center}
+.accessBox h2{margin-block:11px}
+.accessBox .demoAddress{margin:20px 0;color:var(--muted);font-size:14px}
+.demoAddress b{display:block;color:var(--ink);font-size:17px;font-weight:550}
+.accessBox .digits{max-width:255px;margin:14px auto}
+.accessBox .wide{margin:0;border-radius:12px}
+.accessBox .footnote{margin-top:14px;line-height:1.3}
+.accessBox .plain{margin-top:12px}
+.accessBox.pinGate::backdrop{background:#191820}
+.accessBox #pinError{color:var(--red);font-size:14px;margin:0 0 10px}
+@media(max-width:410px){
+ .payment .pad .order img{width:54px;height:39px}
+ .payment .pad .order h3{font-size:14px}
+ .payment .pad .order small{font-size:13px}
+ .payment .editOrder{font-size:13px;padding:0 7px;gap:5px}
+ .payment .pad h2{font-size:24px}
+ .payment .pad>.footnote{font-size:12px}
 }
 </style></head>
 <body><div hidden><img alt="" id="still0" data-file="v5still0.webp"><img alt="" id="still1" data-file="v5still1.webp"><img alt="" id="still2" data-file="v5still2.webp"><img alt="" id="still3" data-file="v5still3.webp"><img alt="" id="still4" data-file="v5still4.webp"><img alt="" id="still5" data-file="v5still5.webp"><img alt="" id="still6" data-file="v5still6.webp"><img alt="" id="still7" data-file="v5still7.webp"><img alt="" id="still8" data-file="v5still8.webp"><img alt="" id="still9" data-file="v5still9.webp"><img alt="" id="still10" data-file="v5still10.webp"><img alt="" id="still11" data-file="v5still11.webp"><img alt="" id="still12" data-file="v5still12.webp"><img alt="" id="still13" data-file="v5still13.webp"><img alt="" id="still14" data-file="v5still14.webp"><img alt="" id="still15" data-file="v5still15.webp"><img alt="" id="still16" data-file="v5still16.webp"><img alt="" id="still17" data-file="v5still17.webp"><img alt="" id="still20" data-file="v5still20.webp"><img alt="" id="still21" data-file="v5still21.webp"><img alt="" id="still22" data-file="v5still22.webp"><img alt="" id="still23" data-file="v5still23.webp"><img alt="" id="still24" data-file="v5still24.webp"><img alt="" id="still25" data-file="v5still25.webp"><img alt="" id="still26" data-file="v5still26.webp"><img alt="" id="still27" data-file="v5still27.webp"><img alt="" id="still28" data-file="v5still28.webp"><img alt="" id="still29" data-file="v5still29.webp"><img alt="" id="still30" data-file="v5still30.webp"><img alt="" id="still31" data-file="v5still31.webp"><img alt="" id="still32" data-file="v5still32.webp"><img alt="" id="still33" data-file="v5still33.webp"><img alt="" id="still34" data-file="v5still34.webp"><img alt="" id="still35" data-file="v5still35.webp"><img alt="" id="still36" data-file="v5still36.webp"><img alt="" id="still37" data-file="v5still37.webp"><img alt="" id="still40" data-file="v5still40.webp"><img alt="" id="still41" data-file="v5still41.webp"><img alt="" id="still42" data-file="v5still42.webp"><img alt="" id="still43" data-file="v5still43.webp"><img alt="" id="still44" data-file="v5still44.webp"><img alt="" id="still45" data-file="v5still45.webp"><img alt="" id="still46" data-file="v5still46.webp"><img alt="" id="still47" data-file="v5still47.webp"><img alt="" id="still48" data-file="v5still48.webp"><img alt="" id="still49" data-file="v5still49.webp"><img alt="" id="still50" data-file="v5still50.webp"><img alt="" id="still51" data-file="v5still51.webp"><img alt="" id="still52" data-file="v5still52.webp"><img alt="" id="still53" data-file="v5still53.webp"><img alt="" id="still54" data-file="v5still54.webp"><img alt="" id="still55" data-file="v5still55.webp"><img alt="" id="still56" data-file="v5still56.webp"><img alt="" id="still57" data-file="v5still57.webp"><img alt="" id="piece0"><img alt="" id="piece1"><img alt="" id="piece10"><img alt="" id="piece11"><img alt="" id="piece12"><img alt="" id="piece13"><img alt="" id="piece14"><img alt="" id="piece15"><img alt="" id="piece16"><img alt="" id="piece17"><img alt="" id="piece2"><img alt="" id="piece3"><img alt="" id="piece4"><img alt="" id="piece5"><img alt="" id="piece6"><img alt="" id="piece7"><img alt="" id="piece8"><img alt="" id="piece9"><img alt="" id="portal0"><img alt="" id="portal1"><img alt="" id="portal2"><img alt="" id="portal3"><img alt="" id="portal4"><img alt="" id="walnut" data-file="v5walnut.webp"></div>
@@ -1298,6 +1361,10 @@ const letterOptions={
  color:['#392739','#932844','#264c89','#146053','#774288'],
  size:[.84,1,1.18]
 };
+letterOptions.headingFont=letterOptions.font;
+function headingStyle(card){
+ return letterStyle({font:card.headingFont??card.font})
+}
 function letterStyle(a){
  const font=a.font??0;
  const adjust=[1,.85,.85,1.12,.82,.91][font];
@@ -1346,7 +1413,7 @@ function decode(token){
   const c={id,l,to,from,msg,ink};if(heading!==undefined&&!(heading===null&&music!==undefined))c.heading=heading;if(music!==undefined)c.music=music; return valid(c)?c:null
  }catch{return null}
 }
-if(typeof module!=='undefined')module.exports={letterStyle,setLetterOption,resetLetter,list,scenes,valid,decode,localize,price,plans,yearDeal,blankCard,normaliseCard,readArchive,sampleId,headingFor,separateName};
+if(typeof module!=='undefined')module.exports={headingStyle,letterStyle,setLetterOption,resetLetter,list,scenes,valid,decode,localize,price,plans,yearDeal,blankCard,normaliseCard,readArchive,sampleId,headingFor,separateName};
 
 'use strict';
 const strings={
@@ -1450,7 +1517,7 @@ function cameraMoving(s){
  return Math.abs(s.turn-s.goal)+Math.abs(s.lift-s.liftGoal)+Math.abs(s.scale-s.scaleGoal)>.0001||s.zoom!==Number(s.reading&&s.p>=1)
 }
 function needsFrame(s){
- return !!(s.speed||s.dirty||cameraMoving(s)||s.ambient&&!s.reading)
+ return !!(s.speed||s.dirty||cameraMoving(s)||s.ambient)
 }
 function projectionSize(w,h,ratio,moving){
  const budget=moving?1180000:2073600;
@@ -1566,6 +1633,15 @@ function titleText(c,str,x,y,size,width,color=foil){
  c.shadowBlur=4;c.shadowColor='#140512';c.shadowOffsetY=3;c.fillStyle=color;
  c.fillText(str.toLocaleUpperCase(),0,0,width);c.restore()
 }
+// Use the same spelling and typeface on the cover, stage and inner paper.
+function printHeading(c,card,x,y,size,width,ink=foil){
+ const {face,adjust}=headingStyle(card);
+ c.save();c.translate(x,0);
+ c.shadowColor='#14051244';c.shadowBlur=2;c.shadowOffsetY=2;
+ textFit(c,headingFor(card),width,y,Math.round(size*adjust),face,ink);
+ const span=Math.min(width,c.measureText(headingFor(card)).width);
+ c.restore();return span
+}
 function littleLabel(l){return ['ТОЛЬКО СЕГОДНЯ','FAQAT BUGUN','ONE NIGHT ONLY'][l]}
 function ticketWord(l){return ['БИЛЕТ НА ШОУ','TOMOSHA CHIPTASI','ADMIT ONE'][l]}
 function curtain(c,x,y,w,h){
@@ -1614,7 +1690,7 @@ function coverPrint(s,a){
   panel(c,-207,39,414,73,31,'#bf903a',navy,3);panel(c,-198,47,396,56,24,ivory);
   titleText(c,littleLabel(a.l),0,84,26,345,'#791820');
   titleText(c,'T A B R I K',0,810,30,600);
-  titleText(c,headingFor(a),0,910,82,995,'#ffe8a9');
+  printHeading(c,a,0,910,100,995,'#ffe8a9');
   c.restore();varnish(c,w,h,.097)
  })
 }
@@ -1635,12 +1711,12 @@ function sheetPrint(a,wide=false){
   c.fillStyle=g;c.fillRect(0,0,w,h);borders(c,w,h,22);
   c.fillStyle='#97593920';c.fillRect(w/2,0,2,h);c.fillRect(0,h/2,w,1);
   c.save();c.translate(w/2,0);
-  if(!a.to&&!a.msg){textFit(c,headingFor(a),wide?1730:1300,590,wide?210:173,"Marck,Georgia","#8f2824"); for(const side of [-1,1]){c.fillStyle=brass;c.fillRect(side>0?60:-320,735,260,4)}star(c,0,735,37,brass,4); c.restore();varnish(c,w,h,.032); return}
+  if(!a.to&&!a.msg){printHeading(c,a,0,590,wide?210:173,wide?1730:1300,"#8f2824"); for(const side of [-1,1]){c.fillStyle=brass;c.fillRect(side>0?60:-320,735,260,4)}star(c,0,735,37,brass,4); c.restore();varnish(c,w,h,.032); return}
   const {face,tone,scale,adjust}=letterStyle(a);
-  const sub=!!(a.heading&&separateName(a)),heading=a.heading?headingFor(a):a.to||headingFor(a);
-  titleText(c,heading,0,sub?151:184,wide?103:86,wide?1610:1150,'#69241d');
-  if(sub)textFit(c,a.to,wide?1560:1120,257,81,'Marck,Onest,serif','#793029');
-  const gap=Math.min(wide?912:630,heading.length*(wide?39:33)+145);
+  const sub=!!separateName(a);
+  const span=printHeading(c,a,0,sub?149:184,wide?128:100,wide?1610:1110,'#702424');
+  if(sub)textFit(c,a.to,wide?1560:1120,257,Math.round(81*adjust),face,tone);
+  const gap=Math.min(wide?912:630,span/2+104);
   for(const side of [1,-1])star(c,side*gap,sub?122:156,25,'#ba8640',4);
   c.textAlign='center';c.fillStyle=tone;
   let size=Math.round((wide?126:92)*scale*adjust),rows;
@@ -1660,7 +1736,7 @@ function printedArt(a,tile=false){
   if(theme>=5){drawVenue(c,a.id,1536,1024);return}
   c.drawImage($('#portal'+(1+theme)),0,0,1536,1024);
   if(theme>=0)return;
-  titleText(c,greeting,768,278,greeting.length>19?53:70,628,'#ffedb4')
+  printHeading(c,a,768,278,greeting.length>19?63:81,628,'#ffedb4')
  });
  const back=surface(1140,850,(c,w,h)=>{
   printedSky(c,w,h,a,theme);
@@ -1926,9 +2002,9 @@ function shot(p,aspect,read,turn,tile){
  const d=m(17+move*1.8,17,read);
  const width=m(9.75,portrait?18.42:18.96,settle)+1.82*Math.sin(Math.PI*move);
  const height=m(8.26,finalHeight,settle)+2.24*cue(p,0,.27)-.48*cue(p,.31,.51)-1.76*settle+.6*cue(p,.415,.615)*(1-settle)+settle*(.42+Math.abs(turn)*1.42);
- const span=m(Math.max(height,width/aspect),Math.max(7.45,15.55/aspect),read);
+ const span=m(Math.max(height,width/aspect),Math.max(8.8,15.55/aspect),read);
  const y=m(.73+rise*1.81-settle*.38+.73*cue(p,.126,.264)*(1-cue(p,.264,.39)),.21,read);
- const z=m(.285-.84*rise+1.62*settle,2.95,read);
+ const z=m(.285-.84*rise+1.62*settle,2.17,read);
  if(tile){
   const frame=cue(p,.38,.63)*(1-cue(p,.65,.85))*(1-read);
   return {pitch:m(pitch,.329,frame),yaw:m(yaw,turn,frame),d,span:m(span,Math.max(9.73,13.34/aspect),frame),
@@ -3566,9 +3642,9 @@ function makeLetter(world,k,art){
   g.addColorStop(0,scheme.leather);g.addColorStop(.32,scheme.liner);g.addColorStop(.62,scheme.liner);g.addColorStop(1,scheme.shadow);c.fillStyle=g;
   c.fillRect(0,0,w,h);borders(c,w,h,17,true);varnish(c,w,h,.13);
   for(let i=-2;i<=2;i++)star(c,w/2+i*53,99,i?10:16,foil);
-  titleText(c,separateName(art.card)||headingFor(art.card),w/2,234,84,940);
+  printHeading(c,art.card,w/2,234,109,940);
   c.save();c.translate(w/2,0);
-  textFit(c,separateName(art.card)?headingFor(art.card):'T A B R I K',900,338,54,'Marck,Georgia',ivory);c.restore()
+  textFit(c,separateName(art.card)||'T A B R I K',900,338,54,letterStyle(art.card).face,ivory);c.restore()
  });
  const damask=surface(490,388,(c,w,h)=>{
   c.fillStyle=editions[art.card.id].liner;c.fillRect(0,0,w,h);c.strokeStyle='#c9894b';c.lineWidth=1.5;
@@ -3952,6 +4028,8 @@ function drawEdition(cv,art,p,t,turn=0,zoom=0,small=false,lens=null){
 Object.assign(strings,{
  previewShort:['Просмотр','Ko‘rish','Preview'],
  fallbackType:['Шрифт не загрузился. Показан запасной вариант.','Shrift yuklanmadi. Zaxira shrift ko‘rsatilmoqda.','Font unavailable. Showing a fallback.'],
+ titleFont:['Шрифт заголовка','Sarlavha shrifti','Heading font'],
+ matchBody:['Как в тексте','Matndek','Match text'],
  typeface:['Шрифт','Shrift','Font'],
  type0:['От руки','Dastxat','Script'],
  type1:['Классика','Klassik','Classic'],
@@ -3973,7 +4051,15 @@ Object.assign(strings,{
 });
 function letterCSS(card){
  const {face,tone,scale,adjust}=letterStyle(card);
- return '--script-face:'+face+';--script-ink:'+tone+';--script-scale:'+scale*adjust
+ const title=headingStyle(card);
+ return '--title-face:'+title.face+';--title-scale:'+title.adjust+';--script-face:'+face+';--script-ink:'+tone+';--script-scale:'+scale*adjust
+}
+function headingControl(){
+ return `<div class="headingFont">Aa
+  <select id="headingFont" aria-label="${tr('titleFont')}" title="${tr('titleFont')}">
+   <option value="">${tr('matchBody')}</option>
+   ${letterOptions.font.map((face,i)=>`<option value="${i}" style="font-family:${face}">${tr('type'+i)}</option>`).join('')}
+  </select>${ico('down',13)}</div>`
 }
 function typeControls(){
  function choices(key,action,label,draw){
@@ -3998,8 +4084,102 @@ function paintOptions(){
   b.setAttribute('aria-pressed',String((active[key]??defaults[key])===Number(b.dataset.a.split('-')[1])))
  }
  const reset=$('[data-a=defaultstyle]');
- reset.disabled=Object.entries(defaults).every(([k,v])=>(active[k]??v)===v);
+ $('#headingFont').value=active.headingFont??'';
+ reset.disabled=active.headingFont===undefined&&Object.entries(defaults).every(([k,v])=>(active[k]??v)===v);
  $('#custom').style.cssText=$('#studioWish').style.cssText=letterCSS(active)
+}
+
+'use strict';
+// This rehearsal belongs to the sender. It never grants access to a real link.
+let previewCode=null,mailPreview=false;
+function previewAccess(code,attempt){
+ if(code===null)return 'open';
+ if(typeof code!=='string'||!/^\d{6}$/.test(code))return 'incomplete';
+ return attempt===code?'open':'locked'
+}
+if(typeof module!=='undefined')module.exports={previewAccess};
+else Object.assign(strings,{
+ privateCard:['Личная открытка','Shaxsiy tabriknoma','Private card'],
+ needCode:['Открытие по коду из 6 цифр','Ochish uchun 6 xonali kod','Require a 6-digit code'],
+ createCode:['Придумайте 6 цифр','6 ta raqam tanlang','Choose 6 digits'],
+ codeTip:['Для демо придумайте пробный код. Передавайте код отдельно от ссылки.','Demo uchun sinov kodini tanlang. Kodni havoladan alohida yuboring.','Use a test code here. Send the code separately from the link.'],
+ guestLabel:['Без регистрации','Ro‘yxatdan o‘tmasdan','No sign-up'],
+ forSubscriber:['Для подписки нужен вход по почте','Obuna uchun email orqali kiring','Sign in by email to subscribe'],
+ emailAction:['Войти','Kirish','Sign in'],
+ byMail:['Вход без пароля','Parolsiz kirish','Passwordless sign-in'],
+ mailInfo:['По ссылке в письме вы сможете открыть подписку на любом устройстве.','Boshqa qurilmada ham xatdagi havola orqali obunangizga kirasiz.','Use the link in your email to access your subscription on any device.'],
+ sampleAddress:['Почта для примера','Namuna email','Example email'],
+ mailDemo:['Демо · Используем пример адреса. Письмо не отправляется.','Demo · Bu namuna manzili. Xat yuborilmaydi.','Demo · This is a sample address. No email will be sent.'],
+ exampleMail:['Показать письмо','Xatni ko‘rish','Preview email'],
+ mailTitle:['Войти в Tabrik','Tabrik’ka kirish','Sign in to Tabrik'],
+ mailBody:['Эта ссылка действует 15 минут и откроется один раз. Если вы не запрашивали вход, пропустите это письмо.','Havola 15 daqiqa davomida faqat bir marta ishlaydi. Kirish so‘rovini yubormagan bo‘lsangiz, xatni e’tiborsiz qoldiring.','This link works once for 15 minutes. If you didn’t request it, ignore this message.'],
+ mockAccount:['Пример входа · demo@example.com','Kirish namunasi · demo@example.com','Demo sign-in · demo@example.com'],
+ logout:['Выйти','Chiqish','Sign out'],
+ receiveCode:['Введите код от отправителя','Yuboruvchi bergan kodni kiriting','Enter the code from the sender'],
+ wrongCode:['Код не подошёл. Попробуйте ещё раз.','Kod noto‘g‘ri. Qayta urinib ko‘ring.','That code didn’t match. Try again.'],
+ demoGate:['Демо · Открытку видите только вы.','Demo · Tabriknomani faqat siz ko‘rasiz.','Demo · Preview on this device only.'],
+ orderReturn:['К настройкам отправки','Yuborish sozlamalari','Back to sharing']
+});
+function privacyControls(){
+ return '<div class="privateSettings"><label class="lockLabel"><span><b>'+tr('privateCard')+'</b><small>'+tr('needCode')+'</small></span>'+
+ '<input type="checkbox" id="privateCheck" role="switch" aria-label="'+tr('privateCard')+'"></label>'+
+ '<div id="authorCode" hidden><label for="privateDigits">'+tr('createCode')+'</label>'+digitInput('privateDigits')+
+ '<small>'+tr('codeTip')+'</small></div></div><div id="accountChoice"></div>'
+}
+function digitInput(id){
+ return '<input type="text" class="digits" id="'+id+'" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="6" pattern="[0-9]{6}" placeholder="· · · · · ·">'
+}
+function digits(input){
+ input.value=input.value.replace(/[^0-9]/g,'').slice(0,6);
+ return input.value
+}
+function showAccountChoice(){
+ const el=$('#accountChoice');if(!el)return;
+ el.innerHTML=selectedPlan?'<span>'+tr(mailPreview?'mockAccount':'forSubscriber')+'</span>'+
+ btn(mailPreview?'logout':'mail',tr(mailPreview?'logout':'emailAction'),'plain'):'';
+ el.hidden=!selectedPlan;
+ if(!selectedPlan)$('#schedule').textContent=tr('guestLabel')+' · '+tr('once')
+}
+function wirePrivate(){
+ const check=$('#privateCheck'),input=$('#privateDigits'),box=$('#authorCode');
+ check.checked=previewCode!==null;box.hidden=!check.checked;
+ input.value=previewCode||'';
+ check.onchange=()=>{
+  box.hidden=!check.checked;previewCode=check.checked?'':null;input.value='';
+  if(check.checked)input.focus()
+ };
+ input.oninput=()=>{previewCode=digits(input);input.setCustomValidity('')};
+ input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();recipientPreview()}};
+ showAccountChoice()
+}
+function mailExample(inbox=false){
+ openBox('plainBox accessBox', '<div class="pad">'+ico('mail',30)+'<h2>'+tr(inbox?'mailTitle':'byMail')+'</h2>'+
+ '<p>'+tr(inbox?'mailBody':'mailInfo')+'</p><div class="demoAddress">'+tr('sampleAddress')+'<b>demo@example.com</b></div>'+
+ btn(inbox?'confirmemail':'inbox',tr(inbox?'mailTitle':'exampleMail'),'primary wide')+
+ '<div class="footnote">'+tr('mailDemo')+'</div></div>')
+}
+function recipientPreview(){
+ const state=previewAccess(previewCode,'');
+ if(state==='open'){view('studio',true);return}
+ if(state==='incomplete'){
+  const input=$('#privateDigits');input.setCustomValidity(tr('createCode'));input.reportValidity();input.focus();return
+ }
+ const l=active.l;
+ openBox('plainBox accessBox pinGate','<div class="pad">'+ico('lock',28)+'<h2>'+tr('privateCard',l)+'</h2>'+
+  '<label for="recipientDigits">'+tr('receiveCode',l)+'</label>'+digitInput('recipientDigits')+
+  '<p role="alert" id="pinError"></p>'+btn('unlock',tr('shortOpen',l),'primary wide')+
+  '<div class="footnote">'+tr('demoGate')+'</div>'+btn('settings',tr('orderReturn'),'plain')+'</div>');
+ const input=$('#recipientDigits');
+ input.oninput=()=>{digits(input);$('#pinError').textContent=''};
+ input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();previewUnlock()}};
+ input.focus()
+}
+function previewUnlock(){
+ const input=$('#recipientDigits');
+ if(previewAccess(previewCode,input.value)!=='open'){
+  $('#pinError').textContent=tr('wrongCode',active.l);input.select();return
+ }
+ view('studio',true)
 }
 
 'use strict';
@@ -4026,6 +4206,7 @@ function openBox(type,html){
  else modal.removeAttribute('aria-labelledby')
 }
 function closeBox(cancel=true,keepMusic=false){
+ if(cancel&&modal.classList.contains('accessBox')){checkout();return}
  if(cancel&&modal.classList.contains('payment')){formEditor();return}
  if(cancel&&modal.classList.contains('editor')&&screenMode==='studio')active=showState.card;
  const startup=cancel&&modal.classList.contains('loadingBox')&&!app.childElementCount;
@@ -4047,7 +4228,7 @@ function walkthrough(pricing){
  openBox('plainBox',`<div class="pad"><h2>${tr('how')}</h2>${desc}${btn('catalog',tr('choose')+ico('arrow'),'primary wide')}</div>`)
 }
 Object.assign(strings,{
- titleLabel:['Надпись на открытке','Tabrik sarlavhasi','Card heading'],
+ titleLabel:['Заголовок','Sarlavha','Heading'],
  resetTitle:['Вернуть исходную надпись','Asl sarlavhani qaytarish','Restore original heading']
 });
 function syncHeading(){
@@ -4055,7 +4236,7 @@ function syncHeading(){
  field.placeholder=localize(active.id,active.l).heading;field.value=headingFor(active);
  $('[data-a=resettitle]').disabled=!active.heading
 }
-function resetCard(id){active=ex(id);if(song)active.music=chosen;customMsg=false}
+function resetCard(id){previewCode=null;active=ex(id);if(song)active.music=chosen;customMsg=false}
 function formEditor(){
  // Keep the last rendered preview separate from a work-in-progress edit.
  if(screenMode==='studio'&&showState.card===active)active={...active,ink:active.ink.slice()};
@@ -4066,7 +4247,7 @@ function formEditor(){
  </div><form class="sheet" id="custom" novalidate><h2>${tr('personal')}</h2>
  <div class="personalPrefs"><div class="cardLang"><span>${tr('cardLang')}</span><div class="toggles" role="group" aria-label="${tr('cardLang')}">${short.map((n,i)=>btn('cl-'+i,n,'','aria-pressed="'+(a.l===i)+'"')).join('')}</div></div>
  ${musicPicker(true)}</div>
- <div class="between headingLabel"><label for="heading">${tr('titleLabel')}</label>${iconBtn('resettitle','again','resetTitle','icon tiny')}</div>
+ <div class="between headingLabel"><label for="heading">${tr('titleLabel')}</label>${headingControl()}${iconBtn('resettitle','again','resetTitle','icon tiny')}</div>
  <input id="heading" maxlength="32" autocomplete="off" value="${v(headingFor(a))}">
  <div class="two"><label>${tr('to')}<input id="to" autocomplete="off" maxlength="32" placeholder="${tr('optional')}" value="${v(a.to)}"></label>
  <label>${tr('from')}<input id="from" autocomplete="off" maxlength="32" placeholder="${tr('optional')}" value="${v(a.from)}"></label></div>
@@ -4080,6 +4261,11 @@ function formEditor(){
  <div class="editorActions">${btn('preview',ico('play',15)+tr('previewShort'),'soft')}
  <button type="submit" class="primary wide">${ico('lock',17)} ${tr('pay')} · ${price(lang,selectedPlan)}</button></div><div class="footnote">${tr('demo')}</div></form></div>`);
  syncHeading();
+ $('#headingFont').onchange=e=>{
+  if(e.target.value==='')delete a.headingFont;
+  else setLetterOption(a,'headingFont',Number(e.target.value));
+  paintOptions();updateStudio()
+ };
  $('#heading').oninput=e=>{
   const value=e.target.value.trim();
   if(value&&value!==localize(a.id,a.l).heading)a.heading=value;
@@ -4102,13 +4288,22 @@ function updateStudio(delay=0){
  const a=active;
  $('#length').textContent=a.msg.length+'/180';
  const summary=$('#studioWish'),title=document.createElement('strong');
- title.textContent=a.heading||a.to.trim()||headingFor(a);
- summary.replaceChildren(title,[a.heading&&separateName(a),a.msg,a.from].filter(x=>x?.trim()).join('\n'));
+ title.textContent=headingFor(a);
+ summary.replaceChildren(title,[separateName(a),a.msg,a.from].filter(x=>x?.trim()).join('\n'));
  const studio=$('#studio');
  clearTimeout(studio.wait);cancelAnimationFrame(studio.raf);
  studio.wait=setTimeout(()=>studio.raf=requestAnimationFrame(()=>{
   if(!studio.isConnected||active!==a)return;
-  const key=a.l+'|'+headingFor(a);
+  const key=JSON.stringify([a.l,headingFor(a),a.headingFont??a.font??0,a.to]);
+  // DOM text swaps fonts automatically. Invalidate the printed stage once
+  // if a newly chosen subset is still in transit.
+  const face='36px '+headingStyle(a).face,letters=headingFor(a)+a.to;
+  if(studio.pending!==key&&!document.fonts.check(face,letters)){
+   studio.pending=key;
+   document.fonts.load(face,letters).then(()=>{
+    if(studio.isConnected&&studio.key===key&&a===active){studio.key=null;updateStudio()}
+   }).catch(()=>{if(studio.isConnected)tell(tr('fallbackType'))})
+  }
   if(studio.key!==key){studio.art=printedArt(a);studio.key=key}
   else studio.art.sheet=sheetPrint(a,true);
   drawEdition(studio,studio.art,.642,7.4,editions[a.id].angle,0,true)
@@ -4137,18 +4332,19 @@ function checkout(){
  const printedName=a.from||tr(a.ink.length?'handSigned':'unsigned');
  const info=[a.to,printedName,short[a.l]].filter(Boolean).map(escapeHTML).join(' · ');
  openBox('plainBox pricing payment',`<div class="pad">
-  ${btn('modify',ico('back',17)+tr('change'),'plain')}
   <h2>${tr('bill')}</h2>
   <div class="order">
    <div class="stamp"><img alt="" width="96" height="68" src="${posterURL(a.id,a.l)}"></div>
    <div><h3>${card.titles[lang]}</h3><small>${info}</small></div>
+   ${btn('modify',ico('pen',17)+tr('change'),'plain editOrder')}
   </div>
   <p>${tr('included')}</p>
-  ${priceRows()}
+  ${priceRows()}${privacyControls()}
   <div class="between total"><span>${ico('lock',17)}${tr('locked')}</span><strong id="charge" aria-live="polite">${price(lang,selectedPlan)}</strong></div>
   <small id="schedule">${planExplanation()}</small>
-  ${btn('preview',ico('play',16)+tr('previewOrder'),'primary wide')}
-  <div class="footnote">${tr('demo')}</div></div>`)
+  ${btn('recipient',ico('play',16)+tr('previewOrder'),'primary wide')}
+  <div class="footnote">${tr('demo')}</div></div>`);
+ wirePrivate()
 }
 
 'use strict';
@@ -4636,7 +4832,7 @@ function pickPlan(n){
  for(const b of $$('.planChoice'))b.setAttribute('aria-pressed',String(b.dataset.a==='plan-'+n));
  if($('#charge')){
   $('#charge').textContent=price(lang,n);
-  $('#schedule').textContent=planExplanation()
+  $('#schedule').textContent=planExplanation();showAccountChoice()
  }
  const cost=$('.shareButton span');if(cost)cost.textContent=' · '+price(lang,n);
  const note=$('.shop .priceNote');if(note)note.innerHTML=priceTag()
@@ -4697,7 +4893,7 @@ function advance(s,fraction){
   const skip=Math.min(fraction,s.delay);
   s.delay-=skip;fraction-=skip;if(!fraction)return
  }
- if(!s.speed&&(!s.ambient||s.reading))return;
+ if(!s.speed&&!s.ambient)return;
  const dt=fraction*7.4;
  if(s.speed){
   const opening=s.speed>0;
@@ -4757,23 +4953,23 @@ function ribbon(){
  const sample=screenMode==='sample',reader=screenMode==='read',a=showState.card,all=selection();
  const browse=sample&&all.length>1;
  const lettering=letterCSS(a);
- const back=sample?btn('catalog',ico('back',18)+tr('catalog'),'barBack'):reader?btn('home','Tabrik','wordmark'):btn('modify',ico('back',18)+tr('change'),'barBack');
+ const back=reader?btn('home','Tabrik','wordmark'):btn('catalog',ico('back',18)+tr('catalog'),'barBack');
  const label=reader?tr('archiveLabel'):scene(a.id).titles[lang];
  return `<div class="theatreBar">
  ${back}
  <div class="sceneLabel">${browse?iconBtn('prior','left','prev','tool'):''}<span>${label}</span>${browse?iconBtn('next','right','next','tool'):''}</div>
  <div class="stageNav">
- ${sample||reader?languageMenu(false):iconBtn('leave','all','catalog','tool')}
+ ${sample||reader?languageMenu(false):''}
  ${musicPicker()}
  ${iconBtn('sound',song?'sound':'mute','sound','tool','aria-pressed="'+song+'"')}
  </div></div>
  <div class="rotateHelp">${ico('orbit',23)}${tr('turn')}</div>
- <section class="mobileLetter" style="${lettering}">${[a.heading||(!a.to?headingFor(a):''),separateName(a)].filter(Boolean).map(line=>'<strong>'+escapeHTML(line)+'</strong>').join('')}<div>${escapeHTML(a.msg)}</div>${a.ink.length?'<canvas id="mobileInk" width="800" height="240"></canvas>':''}${a.from?'<i>'+escapeHTML(a.from)+'</i>':''}</section>
+ <section class="mobileLetter" style="${lettering}">${[headingFor(a),separateName(a)].filter(Boolean).map(line=>'<strong>'+escapeHTML(line)+'</strong>').join('')}<div>${escapeHTML(a.msg)}</div>${a.ink.length?'<canvas id="mobileInk" width="800" height="240"></canvas>':''}${a.from?'<i>'+escapeHTML(a.from)+'</i>':''}</section>
  <div class="controls">
- <div class="playerActions">
+ <div class="playerActions${!sample&&!reader?' draftActions':''}">
  ${btn('toggle','','cardToggle','aria-controls="playhouse"')}
  ${btn('read',ico('book',18)+tr('see'),'readAction')}
- ${sample?btn('sign',ico('pen',17)+tr('sign'),'gold'):reader?'':btn('share',ico('lock',16)+tr('pay')+'<span> · '+price(lang,selectedPlan)+'</span>','gold shareButton')}
+ ${sample?btn('sign',ico('pen',17)+tr('sign'),'gold'):reader?'':btn('modify',ico('pen',18)+tr('change'),'editAction')+btn('share',ico('lock',16)+tr('pay')+'<span> · '+price(lang,selectedPlan)+'</span>','gold shareButton')}
  </div>
  </div>`
 }
@@ -4846,7 +5042,7 @@ function animateStage(s){
    s.zoom=s.reading&&s.p>=1?Math.min(1,s.zoom+step):Math.max(0,s.zoom-step)
   }
   if(hadAction!==(s.p>=.36)||moving!==s.speed||wasReading!==(s.zoom>.84))stageButtons();
-  if((moving&&!s.delay)||changing||s.dirty||ambient&&!s.reading){
+  if((moving&&!s.delay)||changing||s.dirty||ambient){
    paintScene();s.dirty=false
   }
   if(needsFrame(s))scheduled=requestAnimationFrame(tick);
@@ -4935,16 +5131,16 @@ function mount(mode,card,auto=true,previous=null){
  wireStage(s);stageButtons();paintScene();animateStage(s);
  // A quick tap can start WebGL before the selected font subset arrives.
  // Replace only the paper texture and keep the performance clock intact.
- if(mode==='studio'&&card.font){
-  const font='36px '+letterStyle(card).face;
-  const text=card.msg+card.from;
-  if(!document.fonts.check(font,text))document.fonts.load(font,text).then(()=>{
-   if(s===showState){s.art.sheet=sheetPrint(card,true);wakeStage()}
-  }).catch(()=>tell(tr('fallbackType')))
+ if(mode==='studio'){
+  const runs=[[letterStyle(card).face,card.msg+card.from],[headingStyle(card).face,headingFor(card)+card.to]];
+  const pending=runs.filter(([face,text])=>!document.fonts.check('36px '+face,text));
+  if(pending.length)Promise.all(pending.map(([face,text])=>document.fonts.load('36px '+face,text))).then(()=>{
+   if(s===showState){s.art=printedArt(card);wakeStage()}
+  }).catch(()=>{if(s===showState)tell(tr('fallbackType'))})
  }
 }
 function showHome(){
- stopTune();screenMode='catalog';showState=null;releaseEdition();
+ previewCode=null;active=null;stopTune();screenMode='catalog';showState=null;releaseEdition();
  document.documentElement.lang=languages[lang];document.title='Tabrik · '+tr('explain');
  app.innerHTML=shopLayout();shopGrid()
 }
@@ -5254,7 +5450,6 @@ document.addEventListener('click',e=>{
   case 'close':closeBox();break;
   case 'edit':newCard(n);break;
   case 'make':newCard(active.id);break;
-  case 'leave':goCatalog();break;
   case 'modify':formEditor();break;
   case 'restore':$('#warn').textContent='';customMsg=false;active.msg=localize(active.id,active.l).wish;$('#msg').value=active.msg;updateStudio();break;
   case 'resettitle':delete active.heading;syncHeading();updateStudio();break;
@@ -5266,7 +5461,13 @@ document.addEventListener('click',e=>{
    if(!card){$('#warn').textContent=tr('missing');$('#msg').focus();break}
    active=card;view('studio',true);break
   }
-  case 'share':checkout();break;
+  case 'share':case 'settings':checkout();break;
+  case 'recipient':recipientPreview();break;
+  case 'unlock':previewUnlock();break;
+  case 'mail':mailExample();break;
+  case 'inbox':mailExample(true);break;
+  case 'confirmemail':mailPreview=true;checkout();break;
+  case 'logout':mailPreview=false;showAccountChoice();break;
   case 'type':case 'tone':case 'size':{
    const key={type:'font',tone:'color',size:'size'}[op];
    setLetterOption(active,key,n);paintOptions();updateStudio(70);break
