@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-0jk+03WoXSkLkS7xrwrs+VhFmkt+VjVglMHFS5XhwHU='; connect-src 'self'; worker-src blob:; img-src data: blob: 'self'; font-src 'self' data:; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="card" content=""><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#faf8f3">
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-e1+hVM8Eckh23shx98wXUaIQdEDUkHntWl7LUkLSSZw='; connect-src 'self'; worker-src blob:; img-src data: blob: 'self'; font-src 'self' data:; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="card" content=""><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#faf8f3">
 <title>Tabrik · Объёмные открытки</title>
 <meta name="description" content="Интерактивное демо Tabrik. Выберите объёмную открытку, напишите пожелание и посмотрите анимацию.">
 <meta property="og:type" content="website"><meta property="og:title" content="Tabrik · Объёмные открытки">
@@ -700,6 +700,31 @@ body{--ink:#272435;--red:#96344a;--paper:#fcf8f0;--muted:#635b62;--line:#e4dbd0;
  .payment .pad h2{font-size:24px}
  .payment .pad>.footnote{font-size:12px}
 }
+
+/* Direct access on the gallery, including small screens. */
+.shopTop .cabinetLink{border-radius:12px;padding:0 15px;background:var(--ink);color:var(--paper);gap:7px}
+.cabinetLink:hover{background:var(--red)}
+.payment .pad .historyButton{display:flex;justify-content:center;margin:3px 0 0;min-height:38px}
+.payment .pad .trialNote{font-size:12px;margin:-3px 0 0;text-align:center}
+.pinGate .forgotHint{font-size:14px;line-height:1.4;margin-top:12px;color:var(--muted)}
+@media(max-width:1100px){.shopTop .tools{gap:14px}.shopTop .tools .saved{padding-left:0}.shopTop .saved:before,.shopTop .saved span{display:none}}
+@media(max-width:950px){.shop .shopTop{gap:12px}.shopTop .tools .cabinetLink{padding:0 11px}}
+@media(max-width:600px){
+ .shop .tools .smallPrices{display:none}
+ .shopTop .tools .cabinetLink{font-size:13px;min-height:37px;padding:0 10px}
+ .shopTop .cabinetLink svg{display:none}
+ .shop .shopTop .brand{font-size:26px;gap:4px}
+ .shopTop .brand svg{width:29px}
+ .shop .tools .icon.menu{width:29px}
+ .shop .shopTop .tools{gap:5px}
+}
+.smallDemo{display:none}
+@media(max-width:450px){.shop .shopTop .brand small{display:none}.shopTitle .smallDemo{display:inline;color:var(--red)}}
+@media(max-width:376px){
+ .shop .shopTop .brand svg{display:none}
+ .shop .shopTop .tools{gap:2px}
+ .shop .shopTop .tools .cabinetLink{font-size:12px;padding-inline:7px}
+}
 </style></head>
 <body><div hidden><img alt="" id="still0" data-file="v5still0.webp"><img alt="" id="still1" data-file="v5still1.webp"><img alt="" id="still2" data-file="v5still2.webp"><img alt="" id="still3" data-file="v5still3.webp"><img alt="" id="still4" data-file="v5still4.webp"><img alt="" id="still5" data-file="v5still5.webp"><img alt="" id="still6" data-file="v5still6.webp"><img alt="" id="still7" data-file="v5still7.webp"><img alt="" id="still8" data-file="v5still8.webp"><img alt="" id="still9" data-file="v5still9.webp"><img alt="" id="still10" data-file="v5still10.webp"><img alt="" id="still11" data-file="v5still11.webp"><img alt="" id="still12" data-file="v5still12.webp"><img alt="" id="still13" data-file="v5still13.webp"><img alt="" id="still14" data-file="v5still14.webp"><img alt="" id="still15" data-file="v5still15.webp"><img alt="" id="still16" data-file="v5still16.webp"><img alt="" id="still17" data-file="v5still17.webp"><img alt="" id="still20" data-file="v5still20.webp"><img alt="" id="still21" data-file="v5still21.webp"><img alt="" id="still22" data-file="v5still22.webp"><img alt="" id="still23" data-file="v5still23.webp"><img alt="" id="still24" data-file="v5still24.webp"><img alt="" id="still25" data-file="v5still25.webp"><img alt="" id="still26" data-file="v5still26.webp"><img alt="" id="still27" data-file="v5still27.webp"><img alt="" id="still28" data-file="v5still28.webp"><img alt="" id="still29" data-file="v5still29.webp"><img alt="" id="still30" data-file="v5still30.webp"><img alt="" id="still31" data-file="v5still31.webp"><img alt="" id="still32" data-file="v5still32.webp"><img alt="" id="still33" data-file="v5still33.webp"><img alt="" id="still34" data-file="v5still34.webp"><img alt="" id="still35" data-file="v5still35.webp"><img alt="" id="still36" data-file="v5still36.webp"><img alt="" id="still37" data-file="v5still37.webp"><img alt="" id="still40" data-file="v5still40.webp"><img alt="" id="still41" data-file="v5still41.webp"><img alt="" id="still42" data-file="v5still42.webp"><img alt="" id="still43" data-file="v5still43.webp"><img alt="" id="still44" data-file="v5still44.webp"><img alt="" id="still45" data-file="v5still45.webp"><img alt="" id="still46" data-file="v5still46.webp"><img alt="" id="still47" data-file="v5still47.webp"><img alt="" id="still48" data-file="v5still48.webp"><img alt="" id="still49" data-file="v5still49.webp"><img alt="" id="still50" data-file="v5still50.webp"><img alt="" id="still51" data-file="v5still51.webp"><img alt="" id="still52" data-file="v5still52.webp"><img alt="" id="still53" data-file="v5still53.webp"><img alt="" id="still54" data-file="v5still54.webp"><img alt="" id="still55" data-file="v5still55.webp"><img alt="" id="still56" data-file="v5still56.webp"><img alt="" id="still57" data-file="v5still57.webp"><img alt="" id="piece0"><img alt="" id="piece1"><img alt="" id="piece10"><img alt="" id="piece11"><img alt="" id="piece12"><img alt="" id="piece13"><img alt="" id="piece14"><img alt="" id="piece15"><img alt="" id="piece16"><img alt="" id="piece17"><img alt="" id="piece2"><img alt="" id="piece3"><img alt="" id="piece4"><img alt="" id="piece5"><img alt="" id="piece6"><img alt="" id="piece7"><img alt="" id="piece8"><img alt="" id="piece9"><img alt="" id="portal0"><img alt="" id="portal1"><img alt="" id="portal2"><img alt="" id="portal3"><img alt="" id="portal4"><img alt="" id="walnut" data-file="v5walnut.webp"></div>
 <div id="app"></div><dialog id="popup"></dialog><div id="notice" hidden role="status"></div>
@@ -1289,7 +1314,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 </pre>
-<script id="engine" type="application/octet-stream" data-integrity="sha256-neFGjMFfFSm1S0XI/UvqDwvngHiZfymgTBaJ1OVLPm4=" data-file="engine9.js"></script>
+<script id="engine" type="application/octet-stream" data-account="account10.js" data-account-hash="sha256-9c9qlUWS9ITFUGajVSi5xOUDTHWszAvAUoRpoLVCLq4=" data-integrity="sha256-neFGjMFfFSm1S0XI/UvqDwvngHiZfymgTBaJ1OVLPm4=" data-file="engine9.js"></script>
 <script>'use strict';
 const languages=['ru','uz','en'];
 const occasions=[
@@ -4135,10 +4160,10 @@ function digits(input){
 }
 function showAccountChoice(){
  const el=$('#accountChoice');if(!el)return;
- el.innerHTML=selectedPlan?'<span>'+tr(mailPreview?'mockAccount':'forSubscriber')+'</span>'+
+ el.innerHTML=mailPreview||selectedPlan?'<span>'+tr(mailPreview?'mockAccount':'forSubscriber')+'</span>'+
  btn(mailPreview?'logout':'mail',tr(mailPreview?'logout':'emailAction'),'plain'):'';
- el.hidden=!selectedPlan;
- if(!selectedPlan)$('#schedule').textContent=tr('guestLabel')+' · '+tr('once')
+ el.hidden=!mailPreview&&!selectedPlan;
+ if(el.hidden)$('#schedule').textContent=tr('guestLabel')+' · '+tr('once')
 }
 function wirePrivate(){
  const check=$('#privateCheck'),input=$('#privateDigits'),box=$('#authorCode');
@@ -4168,6 +4193,7 @@ function recipientPreview(){
  openBox('plainBox accessBox pinGate','<div class="pad">'+ico('lock',28)+'<h2>'+tr('privateCard',l)+'</h2>'+
   '<label for="recipientDigits">'+tr('receiveCode',l)+'</label>'+digitInput('recipientDigits')+
   '<p role="alert" id="pinError"></p>'+btn('unlock',tr('shortOpen',l),'primary wide')+
+  '<p class="forgotHint">'+tr('forgotHint',l)+'</p>'+
   '<div class="footnote">'+tr('demoGate')+'</div>'+btn('settings',tr('orderReturn'),'plain')+'</div>');
  const input=$('#recipientDigits');
  input.oninput=()=>{digits(input);$('#pinError').textContent=''};
@@ -4180,6 +4206,48 @@ function previewUnlock(){
   $('#pinError').textContent=tr('wrongCode',active.l);input.select();return
  }
  view('studio',true)
+}
+
+'use strict';
+Object.assign(strings,{
+ deskError:['Кабинет не загрузился. Проверьте соединение и попробуйте снова.','Kabinet yuklanmadi. Internet aloqasini tekshirib, qayta urinib ko‘ring.','Could not load your account. Check your connection and try again.'],
+ account:['Кабинет','Kabinet','Account'],
+ forgotHint:['Забыли код? Попросите отправителя задать новый в кабинете.','Kodni unutdingizmi? Yuboruvchidan kabinetda yangi kod o‘rnatishini so‘rang.','Forgot the code? Ask the sender to set a new one in their account.'],
+ addHistory:['Добавить в кабинет для пробы','Sinov uchun kabinetga qo‘shish','Add a test card to my account'],
+ historyHelp:['Без отправки. До обновления страницы.','Yuborilmaydi. Sahifa yangilanguncha saqlanadi.','Not sent. Available until you refresh.']
+});
+Object.assign(paths,{person:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2z"/>'});
+function cabinetLink(){
+ return btn('account',ico('person',18)+'<span>'+tr('account')+'</span>','cabinetLink','aria-label="'+tr('account')+'"')
+}
+function accountRoute(){
+ return !fileToken&&(location.hash==='#account'||location.hash==='#subscription')
+}
+function goDesk(tab){
+ const hash=tab==='plan'?'#subscription':'#account';
+ if(location.hash!==hash){
+  if(screenMode==='catalog')shopY=window.scrollY;
+  history.pushState(null,'',hash)
+ }
+ drawDesk(tab,true);window.scrollTo(0,0)
+}
+async function openDesk(action){
+ const place=location.href,from=modal.querySelector('[data-a=record]')||$('.cabinetLink');
+ if(from?.disabled)return;
+ if(from){from.disabled=true;from.setAttribute('aria-busy','true')}
+ try{
+  if(engine)await loadOnce('account',()=>new Promise((resolve,reject)=>{
+   const s=document.createElement('script');
+   s.integrity=engine.dataset.accountHash;s.src=engine.dataset.account;
+   s.onload=()=>resolve();s.onerror=()=>{s.remove();reject(Error('Account unavailable'))};
+   document.head.append(s)
+  }));
+  if(place!==location.href||from&&!from.isConnected)return;
+  action()
+ }catch{
+  if(from)tell(tr('deskError'));
+  else app.innerHTML='<main class="pad invalid"><p>'+tr('deskError')+'</p>'+btn('retry',tr('retry'),'primary')+btn('home',tr('home'),'plain')+'</main>'
+ }finally{if(from){from.disabled=false;from.removeAttribute('aria-busy')}}
 }
 
 'use strict';
@@ -4206,7 +4274,7 @@ function openBox(type,html){
  else modal.removeAttribute('aria-labelledby')
 }
 function closeBox(cancel=true,keepMusic=false){
- if(cancel&&modal.classList.contains('accessBox')){checkout();return}
+ if(cancel&&screenMode!=='account'&&modal.classList.contains('accessBox')){checkout();return}
  if(cancel&&modal.classList.contains('payment')){formEditor();return}
  if(cancel&&modal.classList.contains('editor')&&screenMode==='studio')active=showState.card;
  const startup=cancel&&modal.classList.contains('loadingBox')&&!app.childElementCount;
@@ -4259,7 +4327,7 @@ function formEditor(){
  ${btn('undo',ico('back',14)+tr('undo'))}${btn('clear',tr('clear'))}</div></details>
  <div id="warn" role="alert"></div>
  <div class="editorActions">${btn('preview',ico('play',15)+tr('previewShort'),'soft')}
- <button type="submit" class="primary wide">${ico('lock',17)} ${tr('pay')} · ${price(lang,selectedPlan)}</button></div><div class="footnote">${tr('demo')}</div></form></div>`);
+ <button type="submit" class="primary wide">${ico('lock',17)} ${tr('pay')} · ${sendPrice()}</button></div><div class="footnote">${tr('demo')}</div></form></div>`);
  syncHeading();
  $('#headingFont').onchange=e=>{
   if(e.target.value==='')delete a.headingFont;
@@ -4339,10 +4407,12 @@ function checkout(){
    ${btn('modify',ico('pen',17)+tr('change'),'plain editOrder')}
   </div>
   <p>${tr('included')}</p>
-  ${priceRows()}${privacyControls()}
-  <div class="between total"><span>${ico('lock',17)}${tr('locked')}</span><strong id="charge" aria-live="polite">${price(lang,selectedPlan)}</strong></div>
-  <small id="schedule">${planExplanation()}</small>
+  ${mailPreview?'':priceRows()}${privacyControls()}
+  <div class="between total"><span>${ico(mailPreview?'check':'lock',17)}${tr(mailPreview?'plan2':'locked')}</span><strong id="charge" aria-live="polite">${sendPrice()}</strong></div>
+  <small id="schedule">${mailPreview?tr('paidPeriod'):planExplanation()}</small>
   ${btn('recipient',ico('play',16)+tr('previewOrder'),'primary wide')}
+  ${btn('record',ico('person',16)+tr('addHistory'),'plain historyButton wide')}
+  <small class="trialNote">${tr('historyHelp')}</small>
   <div class="footnote">${tr('demo')}</div></div>`);
  wirePrivate()
 }
@@ -4790,6 +4860,8 @@ if(typeof document!=='undefined'){
 'use strict';
 let selectedPlan=0;
 Object.assign(strings,{
+ byPlan:['По подписке','Obuna bilan','Included'],
+ paidPeriod:['Отправка входит в вашу подписку.','Yuborish obunangizga kiritilgan.','Sending is included in your subscription.'],
  cost:['Тарифы','Tariflar','Plans'],
  bill:['Поделиться открыткой','Tabriknomani ulashish','Share your card'],
  locked:['Ссылка после оплаты','Havola to‘lovdan so‘ng beriladi','Link available after payment'],
@@ -4826,6 +4898,15 @@ function priceRows(){
 function planExplanation(){
  return tr(['once','fullMonth','fullYear'][selectedPlan])
 }
+// The example mailbox always has a sample annual plan. It cannot issue links.
+function sendPrice(){
+ return mailPreview?tr('byPlan'):price(lang,selectedPlan)
+}
+function refreshPrices(){
+ const cost=$('.shareButton span');if(cost)cost.textContent=' · '+sendPrice();
+ const note=$('.shop .priceNote');if(note)note.innerHTML=priceTag();
+ const caption=$('.shopOffer');if(caption)caption.textContent=tr(mailPreview?'paidPeriod':'sub')
+}
 function pickPlan(n){
  if(!Number.isInteger(n)||!plans[n])return;
  selectedPlan=n;
@@ -4834,10 +4915,10 @@ function pickPlan(n){
   $('#charge').textContent=price(lang,n);
   $('#schedule').textContent=planExplanation();showAccountChoice()
  }
- const cost=$('.shareButton span');if(cost)cost.textContent=' · '+price(lang,n);
- const note=$('.shop .priceNote');if(note)note.innerHTML=priceTag()
+ refreshPrices()
 }
 function priceTag(){
+ if(mailPreview)return '<span>'+sendPrice()+'</span><small>'+tr('demoShort')+ico('right',14)+'</small>';
  return '<span>'+price(lang,selectedPlan)+'</span><small>'+tr(selectedPlan?'plan'+selectedPlan:'perCard')+ico('right',14)+'</small>'
 }
 function showPrices(){
@@ -4950,16 +5031,16 @@ function stepSample(dir){
  if(all.length>1)openSample(all[(i+dir+all.length)%all.length].id)
 }
 function ribbon(){
- const sample=screenMode==='sample',reader=screenMode==='read',a=showState.card,all=selection();
+ const sample=screenMode==='sample',owned=screenMode==='owned',reader=screenMode==='read'||owned,a=showState.card,all=selection();
  const browse=sample&&all.length>1;
  const lettering=letterCSS(a);
- const back=reader?btn('home','Tabrik','wordmark'):btn('catalog',ico('back',18)+tr('catalog'),'barBack');
- const label=reader?tr('archiveLabel'):scene(a.id).titles[lang];
+ const back=owned?btn('ownerback',ico('back',18)+tr('deskBack'),'barBack'):reader?btn('home','Tabrik','wordmark'):btn('catalog',ico('back',18)+tr('catalog'),'barBack');
+ const label=reader&&!owned?tr('archiveLabel'):scene(a.id).titles[lang];
  return `<div class="theatreBar">
  ${back}
  <div class="sceneLabel">${browse?iconBtn('prior','left','prev','tool'):''}<span>${label}</span>${browse?iconBtn('next','right','next','tool'):''}</div>
  <div class="stageNav">
- ${sample||reader?languageMenu(false):''}
+ ${sample||reader&&!owned?languageMenu(false):''}
  ${musicPicker()}
  ${iconBtn('sound',song?'sound':'mute','sound','tool','aria-pressed="'+song+'"')}
  </div></div>
@@ -4969,7 +5050,7 @@ function ribbon(){
  <div class="playerActions${!sample&&!reader?' draftActions':''}">
  ${btn('toggle','','cardToggle','aria-controls="playhouse"')}
  ${btn('read',ico('book',18)+tr('see'),'readAction')}
- ${sample?btn('sign',ico('pen',17)+tr('sign'),'gold'):reader?'':btn('modify',ico('pen',18)+tr('change'),'editAction')+btn('share',ico('lock',16)+tr('pay')+'<span> · '+price(lang,selectedPlan)+'</span>','gold shareButton')}
+ ${sample?btn('sign',ico('pen',17)+tr('sign'),'gold'):reader?'':btn('modify',ico('pen',18)+tr('change'),'editAction')+btn('share',ico('lock',16)+tr('pay')+'<span> · '+sendPrice()+'</span>','gold shareButton')}
  </div>
  </div>`
 }
@@ -5118,6 +5199,7 @@ function mount(mode,card,auto=true,previous=null){
  if(mode==='read'&&!previous){
   stopTune();song=false;userMuted=card.music===-1;chosen=card.music>=0?card.music:0
  }
+ if(mode==='owned'){stopTune();song=card.music>=0;userMuted=!song;chosen=song?card.music:0}
  if(mode==='studio'&&card.music!==undefined){song=card.music>=0;if(song)chosen=card.music}
  document.documentElement.lang=languages[lang];document.title='Tabrik · '+(mode==='read'?tr('archiveLabel'):scene(card.id).titles[lang]);
  const s=showState={...transport(reduce.matches),art:printedArt(card),card};
@@ -5131,7 +5213,7 @@ function mount(mode,card,auto=true,previous=null){
  wireStage(s);stageButtons();paintScene();animateStage(s);
  // A quick tap can start WebGL before the selected font subset arrives.
  // Replace only the paper texture and keep the performance clock intact.
- if(mode==='studio'){
+ if(mode==='studio'||mode==='owned'){
   const runs=[[letterStyle(card).face,card.msg+card.from],[headingStyle(card).face,headingFor(card)+card.to]];
   const pending=runs.filter(([face,text])=>!document.fonts.check('36px '+face,text));
   if(pending.length)Promise.all(pending.map(([face,text])=>document.fonts.load('36px '+face,text))).then(()=>{
@@ -5147,7 +5229,7 @@ function showHome(){
 function view(mode,auto=false){mount(mode,active,auto)}
 function goCatalog(){
  if(modal.open)closeBox();
- if(sampleId(location.hash)!==null)history.replaceState(null,'',location.href.split('#')[0]);
+ if(sampleId(location.hash)!==null||accountRoute())history.replaceState(null,'',location.href.split('#')[0]);
  showHome();window.scrollTo(0,shopY);
  const f=$('.chip[aria-pressed=true]');if(f)f.parentElement.scrollLeft=f.offsetLeft-f.parentElement.offsetLeft-18
 }
@@ -5166,7 +5248,7 @@ document.addEventListener('keydown',e=>{
  if(!s||modal.open||audition||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('textarea'))return;
  if(e.key==='Escape'){
   if($('#langs')&&!$('#langs').hidden)return;
-  if(s.reading)control('read');else if(screenMode==='sample')goCatalog();else if(screenMode==='studio')formEditor();
+  if(s.reading)control('read');else if(screenMode==='sample')goCatalog();else if(screenMode==='studio')formEditor();else if(screenMode==='owned')deskAction('ownerback');
   return
  }
  if(e.target.matches('input,select'))return;
@@ -5212,9 +5294,9 @@ function shopLayout(){
  <nav>${nav}</nav>
  <div class="tools">${btn('price',tr('otherPlans'),'smallPrices')}${languageMenu()}
  ${btn('saved',ico('heart',18)+'<span>'+tr('saved')+'</span><i id="quantity"></i>','saved','aria-label="'+tr('saved')+'" aria-pressed="'+favs+'"')}
- ${iconBtn('menu','menu','catalog','icon menu','aria-expanded="false"')}</div>
+ ${cabinetLink()}${iconBtn('menu','menu','catalog','icon menu','aria-expanded="false"')}</div>
  <div class="dropdown" id="mobileNav" hidden>${nav}</div></div></header>
- <main class="wrap"><div class="shopTitle"><div><h1>${tr('live')}</h1><p>${tr('sub')}</p></div>
+ <main class="wrap"><div class="shopTitle"><div><h1>${tr('live')}</h1><p><span class="smallDemo">${tr('demoShort')} · </span><span class="shopOffer">${tr(mailPreview?'paidPeriod':'sub')}</span></p></div>
  ${btn('price',priceTag(),'priceNote')}</div>
  <section id="gallery" aria-label="${tr('catalog')}"></section></main>
  <footer class="wrap"><span>${tr('demo')}</span>${btn('price',tr('costGuide'))}</footer></div>`
@@ -5377,6 +5459,8 @@ async function boot(){
  }
 }
 
+
+
 'use strict';
 const fileToken=document.querySelector('meta[name="card"]').content;
 function lines(c,text,maxwidth){
@@ -5400,6 +5484,7 @@ function base(){
 }
 function route(){
  if(modal.open)closeBox(false);
+ if(accountRoute())return openDesk(()=>goDesk(location.hash==='#subscription'?'plan':'cards'));
  const demoId=sampleId(location.hash);
  if(demoId!==null&&!fileToken){openSample(demoId);return}
  const token=location.hash.startsWith('#card=')?location.hash.slice(6):fileToken;
@@ -5427,7 +5512,8 @@ document.addEventListener('click',e=>{
   case 'home':base();break;
   case 'lang':{
    lang=n;
-   if(screenMode==='catalog')showHome();
+   if(screenMode==='account')drawDesk();
+   else if(screenMode==='catalog')showHome();
    else if(screenMode==='read')mount('read',active,false,showState);
    else {active=ex(scenes[current].id);mount('sample',active,false,showState)}
    break
@@ -5461,13 +5547,17 @@ document.addEventListener('click',e=>{
    if(!card){$('#warn').textContent=tr('missing');$('#msg').focus();break}
    active=card;view('studio',true);break
   }
+  case 'account':openDesk(()=>goDesk('cards'));break;
+  case 'record':openDesk(()=>sendExample());break;
   case 'share':case 'settings':checkout();break;
   case 'recipient':recipientPreview();break;
   case 'unlock':previewUnlock();break;
   case 'mail':mailExample();break;
   case 'inbox':mailExample(true);break;
-  case 'confirmemail':mailPreview=true;checkout();break;
-  case 'logout':mailPreview=false;showAccountChoice();break;
+  case 'confirmemail':mailPreview=true;
+   if(screenMode==='account'){deskFilter='all';drawDesk()}else {refreshPrices();checkout()}
+   break;
+  case 'logout':mailPreview=false;refreshPrices();checkout();break;
   case 'type':case 'tone':case 'size':{
    const key={type:'font',tone:'color',size:'size'}[op];
    setLetterOption(active,key,n);paintOptions();updateStudio(70);break
@@ -5479,6 +5569,7 @@ document.addEventListener('click',e=>{
   case 'plan':pickPlan(n);break;
 
   case 'sound':selectTrack(song?-1:chosen);break;
+  default:if(screenMode==='account'||screenMode==='owned')deskAction(op,n)
  }
 });
 window.addEventListener('hashchange',route);
