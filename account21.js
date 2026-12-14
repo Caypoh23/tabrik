@@ -8,7 +8,7 @@ function makeNotebook(member,now=Date.now){
  function add(card,code,date=now(),sample=false,days=member?90:30){
   if(code!==null&&!validPin(code))throw Error('Invalid code');
   const id=++index;
-  records.set(id,{id,date,sample,expiresAt:date+days*86400000,...(card.setting?{setting:card.setting}:{}),scene:card.id,language:card.l,protected:code!==null,
+  records.set(id,{id,date,sample,expiresAt:date+days*86400000,scene:card.id,language:card.l,protected:code!==null,
    closed:false,card:structuredClone(card),code});
   return id
  }
@@ -188,8 +188,8 @@ function historyList(){
  <div class="mailList">${rows.map(rowHTML).join('')||'<p class="deskEmpty">'+tr('deskEmpty')+'</p>'}</div></section>`
 }
 function rowHTML(r){
- if(till&&r.closed)return till.closed(r);
- const title=scene(r.scene).titles[lang],photo=posterURL(r.scene,r.language,r.setting);
+ if(till&&(r.closed||!scene(r.scene)))return till.closed(r);
+ const title=scene(r.scene).titles[lang],photo=posterURL(r.scene,r.language);
  const caption=escapeHTML(r.to||title),status=r.closed?'deskClosed':r.protected?'deskProtected':'deskOpen';
  const subject=[title,r.to,deskDate(r.date),'№ '+(r.id+1)].filter(Boolean).join(' · ');
  const name=key=>'aria-label="'+escapeHTML(tr(key)+' · '+subject)+'"';

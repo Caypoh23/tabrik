@@ -4564,7 +4564,7 @@ function fullTheatre(c,art,p,t,turn=0,zoom=0,small=false){
     const ctx=im.getContext('2d'),city=art.theme===18;
     ctx.clearRect(0,0,460,460);
     const badge=city?cityBadge:art.theme===19?oshBadge:keepsakes[art.theme].badge;
-    badge(ctx,230,455,438,t,0,art.card.setting);
+    badge(ctx,230,455,438,t,0);
     const height=art.theme>=20?5.05:city?4.38:3.79;
     stand(im,0,height,height,-.81,P.actor);
     continue
@@ -6648,7 +6648,7 @@ const events=[
  ['confetti','Раскрутить карусель','Karuselni aylantirish','Spin the carousel'],
  ['stars','Зажечь огни Ташкента','Shahar chiroqlarini yoqish','Light up Tashkent'],
  ['hearts','Выпустить пар сердечком','Yurakcha shaklida bug‘ chiqarish','Send up a heart of steam'],
- ['petals','Осыпать цветами','Gul yog‘dirish','Shower with blossoms'],
+ null, // Retired id 20. Preserve existing links and effects for 21 and 22.
  ['hearts','Сделать вираж','Burilish qilish','Bank the plane'],
  ['stars','Раскачать месяц','Oyni tebratish','Swing the moon']
 ];
@@ -8334,27 +8334,15 @@ function oshFloor(c,w,h){
  }
  varnish(c,w,h)
 }
-function oshMist(c){
- c.save();c.lineCap='round';
- for(let j=0;j<6;j++){
-  c.strokeStyle=['#fff8e411','#fff8e418','#fff8e423','#fff8e42e','#fff8e445','#fff8e45a'][j];
-  c.lineWidth=62-j*11;
-  c.beginPath();c.moveTo(70,271);
-  c.bezierCurveTo(162,185,1,157,83,48);c.stroke()
- }
- c.restore()
-}
 function oshBadge(c,x,y,h,t=0,power=0){
  c.save();c.translate(x,y);c.scale(h/400,h/400);
- for(let i=-1;i<=1;i++){
-  c.save();c.translate(i*68-31,-364-16*Math.cos(t*PI/3+i));c.scale(.45,.65);oshMist(c);c.restore()
- }
  stencil(c,'M-195 -121Q-173 18 0 -13Q173 18 195 -121Z','#185676',ivory,5);
  for(let i=-3;i<=3;i++)oshRose(c,i*43,-41-i*i*3,18,'#166ba0',ivory);
  discInk(c,0,-127,196,'#104579',foil,6,.41);discInk(c,0,-136,175,'#ee9838',ivory,7,.35);
  c.save();
  c.beginPath();c.ellipse(0,-155,176,83,0,0,PI*2);c.clip();
  c.drawImage($('#palov19'),-180,-242,360,169);c.restore();
+ paintedSteam(c,t,power,0,-189,79);
  if(power>0){c.globalAlpha=power;stencil(c,'M0 -304C-107 -371 -12 -397 0 -360C12 -397 107 -371 0 -304Z','#f85649',ivory,4)}
  c.restore()
 }
@@ -8457,11 +8445,7 @@ function bayramOshi(parent,k,art){
   const mat=new T.MeshBasicMaterial({map:k.texture(im),transparent:true,depthWrite:false,side:T.DoubleSide});
   return panel3(parent,mat,x,y,.19,w,h,false)
  }
- const mist=surface(160,320,oshMist);
- const wisps=Array.from({length:7},(_,i)=>{
-  const o=gauze(mist,0,2,.79,1.98);
-  if(i===0)o.name='osh-steam';return o
- });
+ const steam=hotSteam(parent,k);
  const heart=gauze(surface(360,320,c=>{
   c.shadowBlur=19;c.shadowColor='#ffd496';
   for(let i=0;i<6;i++){
@@ -8482,15 +8466,7 @@ function bayramOshi(parent,k,art){
    g.rotation.y=(i?-1:1)*.11;
    g.rotation.x=-(1-r.boxes)*PI*.276
   });
-  for(const [i,o] of wisps.entries()){
-   const f=(t/4+i/7)%1,b=f*PI*2+i*3.19;
-   o.position.x=(i-3)*.303+.189*Math.cos(b)+.08*Math.sin(3*a);
-   o.position.y=1.874+1.847*f+power*.157-Math.abs(i-3)*.084;
-   o.rotation.z=.166*Math.cos(b+1);
-   o.scale.x=(i%2?-1:1)*(.495+.376*f+.114*Math.cos(b*2));
-   o.scale.y=1.067+f*.719;
-   o.material.opacity=intensity*.63*Math.sin(PI*f)**2*(1-.46*power)
-  }
+  steam(t,intensity,power,1.39);
   heart.position.y=3.03+power*.81+.071*Math.cos(a*3);
   heart.material.opacity=power*intensity
  }
@@ -8766,6 +8742,88 @@ function platedOsh(parent,k){
 }
 
 'use strict';
+// Sample four columns of vapour at fixed heights. Each height samples
+// the air current at an earlier time, so eddies travel up from the source.
+// No particles are spawned or reset at the end of a cycle.
+const steamSteps=36;
+function steamField(t,power,stamp){
+ const a=t*PI/6;
+ for(let j=0;j<4;j++){
+  const seed=j*2.39996,base=(j-1.5)*.44;
+  const heat=2.33+.19*power+.09*Math.cos(3*a+seed);
+  for(let i=0;i<steamSteps;i++){
+   const u=i/(steamSteps-1),travel=u*(1.32-.23*u);
+   const y=heat*u;
+   const wind=a*3-6.3*travel;
+   const curl=wind+seed+.76*Math.sin(a*2-4*u+seed);
+   const swell=.5+.5*Math.sin(4*a-10*travel+seed);
+   const twist=(.016+.126*u+.082*u*swell)*(1+.26*power);
+   const x=base*(1-.23*u)+twist*(Math.sin(curl)+.43*Math.sin(7*a-17*travel+seed))
+    +u*(.22*Math.sin(wind)+.096*Math.cos(2*a-4*u));
+   const z=.19*Math.cos(seed)+twist*(.91*Math.cos(curl)+.55*Math.sin(4*a-11*u));
+   const eddy=.5+.5*Math.cos(a*5-9*travel+seed+.6*Math.sin(wind));
+   const radius=(.114+.084*(1-cue(u,0,.25))+.26*u*u+.082*u*swell)*1.33;
+   const fade=cue(u,0,.085)*(1-cue(u,.43,1));
+   const dense=(.036+.082*eddy+.016*swell)*(1-.63*u)*(1+.27*power);
+   stamp(j*steamSteps+i,x,y,z,radius,fade*dense)
+  }
+ }
+}
+// One draw call. Only the centres and radii change. The density kernel
+// faces the lens so the steam stays soft even when viewed from above.
+function hotSteam(parent,k){
+ const {T}=k,n=steamSteps*4;
+ const mat=new T.MeshBasicMaterial({map:k.texture(steamInk()),transparent:true,depthWrite:false});
+ // The unit plane has no thickness. Its unused Z scale stores density.
+ // Project its centre first, then expand in camera space, also when the
+ // reader looks straight down at the bowl.
+ mat.onBeforeCompile=shader=>{
+  shader.vertexShader='varying float vaporDensity;\n'+shader.vertexShader.replace('#include <project_vertex>',`
+   vec4 mvPosition=modelViewMatrix*instanceMatrix[3];
+   mvPosition.xy+=position.xy*instanceMatrix[0][0]*length(modelViewMatrix[0].xyz);
+   gl_Position=projectionMatrix*mvPosition;
+   vaporDensity=instanceMatrix[2][2];`);
+  shader.fragmentShader='varying float vaporDensity;\n'+shader.fragmentShader.replace(
+   '#include <color_fragment>','#include <color_fragment>\n diffuseColor.a*=vaporDensity;')
+ };
+ mat.customProgramCacheKey=()=> 'steam';
+ const cloud=new T.InstancedMesh(k.rect,mat,n);parent.add(cloud);
+ cloud.name='osh-steam';cloud.frustumCulled=false;
+ cloud.instanceMatrix.setUsage(35048);
+ const stamp=new T.Object3D();
+ function write(i,x,y,z,r,d){
+  stamp.position.set(x,y,z);stamp.scale.set(2*r,2*r,d);
+  stamp.updateMatrix();cloud.setMatrixAt(i,stamp.matrix)
+ }
+ return (t,light,power,level)=>{
+  cloud.position.y=level;
+  mat.opacity=light*(.93+.066*Math.sin(t*PI/3))*(1-.46*power);
+  cloud.visible=light>.001;
+  if(!cloud.visible)return;
+  steamField(t,power,write);
+  cloud.instanceMatrix.needsUpdate=true
+ }
+}
+let warmHaze;
+function steamInk(){
+ return warmHaze??=surface(72,72,ctx=>{
+  const ink=ctx.createRadialGradient(36,36,0,36,36,36);
+  for(let i=0;i<=10;i++)ink.addColorStop(i/10,'rgba(255,248,236,'+(1-i*i/100)**3+')');
+  ctx.fillStyle=ink;ctx.fillRect(0,0,72,72)
+ });
+}
+function paintedSteam(c,t,power,x,y,scale){
+ const puff=steamInk();
+ c.save();c.translate(x,y);c.scale(scale,scale);
+ steamField(t,power,(i,u,v,z,r,d)=>{
+  if(d<.001)return;
+  c.globalAlpha=d;
+  c.drawImage(puff,u-r,z*.12-v-r,r*2,r*2)
+ });
+ c.restore()
+}
+
+'use strict';
 // Working coordinates of both illustrated sheets are 1536 × 1024.
 // Keep neighbouring edges out of the texture even at the last mip level.
 function cutPaper(id,x,y,w,h,print){
@@ -8816,11 +8874,11 @@ function printedCut(k,g,img,x,y,z,w,h){
 function slidingLeaves(parent,k,art){
  const {group,box,panel3,shadow}=k;
  const table=art.theme===19,sides=[];
- const print=table||art.theme===20?surface(272,188,c=>c.drawImage(art.floor,0,0,272,188,0,0,272,188)):art.floor;
+ const print=table?surface(272,188,c=>c.drawImage(art.floor,0,0,272,188,0,0,272,188)):art.floor;
  for(const side of [-1,1]){
   const leaf=group(parent,0,table?.201:-.022,table?-.13:-.28);
   if(side===1)leaf.name='stage-edge';
-  const skin=art.theme===20?'#163754':art.theme===18?'#10203c':'#60272d';
+  const skin=art.theme===18?'#10203c':'#60272d';
   box(leaf,skin,0,table?-.187:-.092,0,1.78,table?.369:.171,table?2.35:2.77,false);
   box(leaf,'gold',0,-.052,0,1.789,.027,table?2.368:2.781,false);
   const top=panel3(leaf,print,0,0,0,1.769,table?2.35:2.758,false);
@@ -9133,520 +9191,6 @@ function whiteStork(parent,k){
   }
  }
 }
-
-'use strict';
-// A morning in the apricot garden. The porcelain service shares the same
-// brushwork on the outside binding and on the wheel-thrown clay bodies.
-// Paxtagul brushwork. The three lobes meet at the calyx, each with a
-// second cobalt contour. Keep most of the porcelain free of gold.
-function teaCotton(c,x,y,s){
- const white='#fffdf1',line='#e4aa49',aqua='#41bbcb',navy='#08235c';
- c.save();c.translate(x,y);c.scale(s,s);c.lineJoin='round';c.lineCap='round';
- for(const side of [-1,1]){
-  c.save();c.scale(side,1);
-  stencil(c,'M2 29C14 0 37 -56 71 -52C121 -46 104 31 2 29Z',white,line,2.4);
-  stencil(c,'M12 24Q69 19 87 -26C86 1 56 26 12 24','#aacde7');
-  stencil(c,'M-2 67C37 48 25 17 82 24C96 24 101 6 114 -1C111 34 75 61 34 56Q79 50 93 32C61 48 40 26 -2 77Z',aqua,white,2);
-  stencil(c,'M8 64C23 87 61 86 86 64C123 34 132 59 117 69C109 75 101 60 115 59M94 -52C128 -94 126 -32 104 -31',null,line,4);
-  stencil(c,'M95 -55Q96 -93 59 -83Q91 -76 95 -55M56 66Q67 48 96 49Q77 66 56 66',white);
-  discInk(c,60,-68,4,line);discInk(c,38,72,4,white);
-  c.restore()
- }
- stencil(c,'M0 35C-6 0 -64 -65 -21 -94Q1 -111 21 -94C64 -65 6 0 0 35Z',white,navy,8);
- stencil(c,'M0 35C-6 0 -64 -65 -21 -94Q1 -111 21 -94C64 -65 6 0 0 35Z',null,line,2.4);
- stencil(c,'M0 66Q-8 28 -42 23Q-7 39 0 11Q8 39 42 23Q8 28 0 66Z',navy,line,3);
- discInk(c,0,63,6,line);c.restore()
-}
-// Two die-cut wings hinge together along the dark leading edge.
-function teaWing(c){
- stencil(c,'M5 103C7 61 43 10 109 5Q135 42 79 89C112 141 39 174 5 103Z','#46213d','#ffda85',4);
- stencil(c,'M16 96Q32 40 93 25Q98 61 16 96M17 103Q79 65 70 116Q53 145 17 103Z','#ff701e');
- stencil(c,'M11 98Q44 81 94 16Q61 82 11 98M12 104L44 133L16 108Z','#ffd24b');
- for(let i=0;i<6;i++)discInk(c,106-i*i*1.1,20+i*11,3,'#fff9c7')
-}
-function teaSky(c,w,h){courtyardView(c,w,h,20)}
-// All three settings share one sheet. Keep the same cut lines on the
-// binding, on the little paper hinges and in the flat player.
-let morningPrints;
-function teaPrints(){
- return morningPrints??={
-  squirrel:cutPaper(20,0,0,757,543),hedgehog:cutPaper(20,834,0,634,543),
-  basket:cutPaper(20,0,547,736,477),poppies:cutPaper(20,740,547,796,477)
- }
-}
-function morningPose(a,side,power){
- const nod=(.5+.5*Math.cos(2*a+side*1.26))**4;
- return {
-  turn:side*(.022*Math.sin(3*a+side)+.049*nod-.064*power),
-  lift:.034*Math.sin(4*a+side)+.086*power,
-  blink:(.5+.5*Math.cos(3*a+side*1.6))**140
- }
-}
-// The original artwork has the eyes printed open. The two little curved
-// eyelids are separate prints fixed to the head, just above the fur.
-function teaLids(k,body,d,side,im){
- const squirrel=side<0;
- const spots=squirrel?[[498,265,74,58,.18],[611,224,48,63,-.17]]:
-  [[1016-834,205,49,57,-.18],[1125-834,235,73,59,-.24]];
- const lid=surface(100,80,c=>{
-  c.beginPath();c.ellipse(50,40,50,40,0,0,PI*2);
-  c.fillStyle=enamel(c,80,squirrel?'#bb6322':'#b37648','#ffdbab','#fff0c7');c.fill();
-  stencil(c,'M9 37Q46 61 87 31Q53 71 9 37Z','#48211c');
-  stencil(c,'M16 40L5 31L21 37Z','#56261b')
- });
- return spots.map(([x,y,w,h,r])=>{
-  const mat=new k.T.MeshBasicMaterial({map:k.texture(lid),side:k.T.DoubleSide,transparent:true,depthWrite:false});
-  const o=k.panel3(body,mat,(x-im.width/2)*d,(im.height-y)*d,.013,w*d,h*d,false);
-  o.rotation.z=r;
-  return o
- })
-}
-function breakfastPaper(stage,k,art,setting){
- const prints=teaPrints(),leaves=slidingLeaves(stage,k,art),petals=fallingBlossoms(stage,k,20);
- const guests=[-1,1].map(side=>{
-  const name=side<0?'squirrel':'hedgehog',im=prints[name];
-  const hinge=k.group(stage,0,0,-.98),h=side<0?3.33:3.21,d=h/im.height;
-  const actor=printedCut(k,hinge,im,0,h/2,0,im.width*d,h);
-  actor.name='tea-'+name;
-  const lids=teaLids(k,hinge,d,side,im);
-  const near=side<0?'basket':'poppies',ink=prints[near];
-  const front=k.group(stage,0,.003,.62),w=setting?2.56:2.94,b=w*ink.height/ink.width;
-  printedCut(k,front,ink,0,b/2,0,w,b).name='tea-'+near;
-  k.shadow(front,0,.008,0,w*.98,1.06,.84);
-  return (a,power,r,up)=>{
-   const {turn,lift,blink}=morningPose(a,side,power);
-   const spread=.84*cue(r.hero,.69,1)+.16*r.boxes;
-   // The squirrel leans out as the spout goes up so that both faces
-   // stay visible even from an oblique viewing angle.
-   hinge.position.x=side*(2.09+.43*spread+(side<0?.325+(setting?.48+.23*up:0):(setting?.54:.075)));
-   hinge.position.y=-.083+lift;
-   hinge.rotation.y=-side*(.091+.022*Math.sin(2*a+side));
-   hinge.rotation.z=turn;
-   for(const lid of lids){
-    lid.visible=blink>.02;
-    lid.material.opacity=cue(blink,.02,.6)
-   }
-   front.position.x=side*(2.36+(setting?1.67:1.24)*spread);
-   front.rotation.y=-side*.105;
-   front.rotation.x=-(1-r.boxes)*PI*.26;
-   front.rotation.z=side*(.012+.028*power)*Math.sin(a*3+side)
-  }
- });
- return (t,lights,power,r,up)=>{
-  leaves(r);petals(t,lights,power);
-  for(const move of guests)move(t*PI/6,power,r,up)
- }
-}
-// A printed version for the closed jacket and non-WebGL devices. Position
-// and cut-off timing are shared with the physical service.
-function teaBadge(c,x,y,h,t=0,power=0,setting=0){
- c.save();c.translate(x,y);c.scale(h/650,h/650);
- const blue='#113784',milk='#fffae8',gold='#eab84d',a=t*PI/3;
- const pose=setting===2?brewPose(t,power):brewPose(0),p=setting===2?teaFlow(pose,t,power):{strength:0};
- const print=teaPrints(),cover=c.canvas.width>900;
- const sideSpace=cover?1.65:1;
- c.save();c.translate(58+77*Math.sin(a),-420-30*Math.cos(2*a));c.rotate(.35);
- for(const side of [1,-1]){
-  c.save();c.scale(side*(.23+.09*Math.cos(a*15)),.31);c.translate(0,-100);teaWing(c);c.restore()
- }
- c.restore();
- for(const side of [-1,1]){
-  const image=side<0?print.squirrel:print.hedgehog;
-  const {turn,lift}=morningPose(a/2,side,power);
-  const size=cover?.54:.425;
-  c.save();
-  c.translate(side*(176*sideSpace+(setting===2&&side<0?12*pose.lift:0)),-79-85*lift);
-  c.rotate(-turn);c.scale(size,size);
-  c.drawImage(image,-image.width/2,-image.height);c.restore()
- }
- c.save();c.translate(0,-35);
- if(!setting){c.scale(1.52,1.52);c.translate(-192,0)}
- else{
- c.translate(40,0);c.scale(.635,.635);
- discInk(c,pose.x*100,0,113,'#20132b66',null,0,.097);
- c.save();c.translate(100*pose.x,-100*pose.y);c.rotate(pose.angle);c.lineCap='round';
- const handle='M-67 -67C-202 -132 -217 -9 -103 53';
- stencil(c,handle,null,gold,29);stencil(c,handle,null,blue,24);stencil(c,handle,null,'#668cd1',4);
- stencil(c,'M76 63C204 69 158 -61 228 -70L219 -100C130 -72 160 -10 77 -5Z',milk,gold,4);
- stencil(c,'M187 -84L192 -51Q206 -69 227 -70L218 -99Z',blue,gold,3);
- panel(c,-68,87,136,14,7,milk,gold,3);
- stencil(c,'M-76 -72C-166 -19 -141 75 -65 93H65C141 75 166 -19 76 -72Z',enamel(c,104,'#0d4899','#081959'),gold,4);
- teaCotton(c,0,13,.55);
- for(const side of [-1,1]){
-  c.save();c.scale(side*.53,1);teaCotton(c,173,10,.48);c.restore()
- }
- panel(c,-75,-94,150,23,6,milk,gold,4);
- stencil(c,'M-79 -93Q0 -149 79 -93Q34 -80 -79 -93',blue,gold,4);
- discInk(c,0,-119,17,milk,gold,4,.48);
- discInk(c,0,-139,19,blue,gold,4,.69);
- c.restore();
- }
- c.save();c.translate(192,0);
- discInk(c,0,-8,115,milk,gold,3,.16);discInk(c,0,-8,96,null,blue,3,.14);
- panel(c,-37,-31,74,20,5,blue,gold,4);
- stencil(c,'M-90 -96Q-81 -23 0 -21Q81 -23 90 -96Z',blue,gold,4);
- teaCotton(c,0,-52,.27);teaCotton(c,-48,-56,.22);teaCotton(c,48,-56,.22);
- discInk(c,0,-96,89,milk,gold,4,.2);
- discInk(c,0,-92,78,'#9a3d09','#f89b22',3,.16);
- for(let j=0;j<3;j++){
-  const u=(t/3+j/3)%1;
-  c.save();c.globalAlpha=.57*Math.sin(PI*u)**2;c.translate(-8+Math.cos(2*PI*u)*16,-120-146*u);
-  stencil(c,'M0 51C-37 3 47 -4 0 -60',null,'#fff9ee',4);c.restore()
- }
- c.restore();
- if(p.strength>.001){
-  const X=pose.lipX*100,Y=-pose.lipY*100;
-  c.lineCap='round';c.beginPath();
-  for(let i=0;i<=16;i++){
-   const v=p.tail+(p.head-p.tail)*i/16;
-   c.lineTo(X+59*v,Y+(100*p.dx*Math.tan(pose.angle-.274)*(1-v)+(-92-Y)*v)*v)
-  }
-  c.strokeStyle='#bc5212';c.lineWidth=8*p.strength;c.stroke();
-  c.strokeStyle='#ffd56b';c.lineWidth=3.5*p.strength;c.stroke()
- }
- c.restore();
- const w=cover?304:160;
- c.drawImage(print.basket,-336*sideSpace,-w*.65-10,w,w*.65);
- c.drawImage(print.poppies,336*sideSpace-w,-w*.60-10,w,w*.60);
- c.restore()
-}
-// The pot and every cross section of the pour use the same clock. The time
-// needed for tea to fall is independent of the animation frame rate.
-function brewPose(t,power=0){
- const u=(t%6+6)%6,theta=t*PI/3;
- const boost=clamp(power);
- const arm=cue(u,.12,2.17)*(1-cue(u,4.19,5.96));
- const lift=arm+boost*(1-arm);
- const tilt=cue(u,1.21,3.08)*(1-cue(u,3.99,5.36));
- const lean=tilt+boost*(1-tilt);
- const angle=(.774+.031*Math.sin(theta*2+.5))*lean+.035*lift+.022*boost;
- const x=-1.224+.20*lift+.034*Math.sin(theta)*lift;
- const y=1.025+1.748*lift+.07*lean*Math.sin(theta*2-.6)+.098*boost;
-
- return {x,y,lift,angle,lean,
-  lipX:x+2.233*Math.cos(angle)+.854*Math.sin(angle),
-  lipY:y-2.233*Math.sin(angle)+.854*Math.cos(angle),
-  level:.716+.126*cue(u,2.74,4.53)*(1-cue(u,4.8,5.98))+.047*boost}
-}
-// Cross sections get narrower as the tea gathers speed. After the kettle
-// tips back, the last section clears the lip and falls into the bowl.
-function teaFlow(pose,t,power){
- const u=(t%6+6)%6,tap=cue(power,.68,.98);
- const settle=1-cue(u,4.69,5.45);
- const head=Math.max(clamp((u-2.47)/.34)*settle,tap);
- const tail=clamp((u-4.35)/.33)*(1-tap)*settle;
- const base=cue(u,2.45,2.58)*(1-cue(u,4.34,4.69));
- const strength=pose.lift*Math.max(base,tap);
- return {head,tail,strength,dx:.59+.035*Math.sin(2*PI*t)}
-}
-function teaJet(parent,k){
- const {T}=k,n=30,sides=12,g=new T.PlaneGeometry(1,1,sides,n);
- const p=g.attributes.position,normal=g.attributes.normal;
- p.setUsage(35048);normal.setUsage(35048);
- const syrup=surface(128,64,c=>{
-  const g=c.createLinearGradient(0,0,128,0);
-  for(const [u,col] of [[0,'#c05a14'],[.12,'#ffbc50'],[.2,'#ffe6a4'],[.25,'#ffce65'],[.49,'#a23808'],[.62,'#bd4b04'],[.73,'#ffaf29'],[.79,'#fff0ac'],[.82,'#ffd358'],[.95,'#b84f0a'],[1,'#c05a14']])g.addColorStop(u,col);
-  c.fillStyle=g;c.fillRect(0,0,128,64)
- });
- const amber=new T.MeshPhongMaterial({map:k.texture(syrup),emissive:0x502001,specular:0xfff2ad,shininess:45,side:T.DoubleSide});
- const jet=k.obj(parent,g,amber,0,0,0,false);
- jet.name='tea-stream';jet.frustumCulled=false;
- const drops=[0,1].map(()=>k.ball(parent,amber,0,0,0,.04));
- return (pose,t,power)=>{
-  const {lipX:x,lipY:y,level,angle}=pose;
-  const u=(t%6+6)%6;
-  const {head,tail,strength,dx}=teaFlow(pose,t,power);
-  const dy=level-.027-y,slope=-dx*Math.tan(angle-.274);
-  jet.visible=strength>.001&&head-tail>.0001;
-  const arc=v=>y+v*(slope+(dy-slope)*v);
-  if(jet.visible){
-   for(let i=0;i<=n;i++){
-    const v=tail+(head-tail)*i/n,der=slope+2*(dy-slope)*v,inv=1/Math.hypot(dx,der);
-    const taper=1-.45*Math.min(1,(head<1?Math.exp(-1.1*(n-i)):0)+(tail>0?Math.exp(-i):0));
-    const radius=strength*taper*(.063+.0032*Math.sin(v*15-t*PI*6))*(dx*inv)**.45;
-    for(let j=0;j<=sides;j++){
-     const alpha=2*PI*j/sides,X=-der*inv*Math.cos(alpha),Y=dx*inv*Math.cos(alpha),Z=-Math.sin(alpha);
-     const index=i*(sides+1)+j;
-     p.setXYZ(index,x+v*dx+radius*X,arc(v)+radius*Y,-.27+radius*Z);
-     normal.setXYZ(index,X,Y,Z)
-    }
-   }
-   p.needsUpdate=normal.needsUpdate=true
-  }
-  for(let i=0;i<2;i++){
-   const v=(u-4.43-i*.152)/.378,d=drops[i];
-   d.visible=v>0&&v<1&&power<.5;
-   if(!d.visible)continue;
-   const s=brewPose(t-v*.378),width=(.045-.013*i)*cue(v,0,.13)*(1-cue(v,.91,1));
-   d.position.set(s.lipX+(.512-i*.082)*v,s.lipY+(level-s.lipY)*v*(.19+.81*v),-.27);
-   d.scale.set(width,width*(1.26+.51*v),width)
-  }
-  return {hit:Math.max(cue(u,2.788,2.98)*(1-cue(u,4.54,5.39)),cue(power,.89,1)),
-   x:(x+dx-1.925)*cue(u,2.48,2.84)*(1-cue(u,4.4,4.91))}
- }
-}
-// A real, nearly horizontal tea surface. Travelling circular waves deform
-// the reflected window. One edge of the meniscus catches the morning light.
-function teaBowl(saucer,k){
- const {T}=k;
- const brew=surface(512,512,c=>{
-  const gradient=c.createRadialGradient(310,362,10,256,256,259);
-  for(const [u,col] of [[0,'#fda329'],[.43,'#cf570d'],[.76,'#89320a'],[.951,'#6a2105'],[1,'#ffc46d']])gradient.addColorStop(u,col);
-  c.fillStyle=gradient;c.fillRect(0,0,512,512);
-  discInk(c,309,69,124,'#fff8c165',null,0,.09,.11);
-  discInk(c,178,56,30,'#fffcd992',null,0,.17,-.23);
-  const rng=random(98);
-  for(let i=0;i<56;i++){
-   const a=rng()*2*PI,r=232+rng()*13,b=1.8+4*rng();
-   discInk(c,256+r*Math.cos(a),256+r*Math.sin(a),b,'#9d410c','#ffc866',1.5)
-  }
- });
- const N=26,M=52,g=new T.PlaneGeometry(1,1,M,N),p=g.attributes.position;
- const uv=g.attributes.uv;
- p.setUsage(35048);g.attributes.normal.setUsage(35048);
- const surfaceMesh=k.obj(saucer,g,new T.MeshPhongMaterial({map:k.texture(brew),specular:0xffeacc,shininess:51,side:T.DoubleSide}),0,0,0,false);
- surfaceMesh.name='tea-surface';surfaceMesh.frustumCulled=false;
- const cos=[],sin=[];
- for(let j=0;j<=M;j++){cos[j]=Math.cos(2*PI*j/M);sin[j]=Math.sin(2*PI*j/M)}
- for(let i=0;i<=N;i++)for(let j=0;j<=M;j++){
-  uv.setXY(i*(M+1)+j,.5+.5*cos[j]*i/N,.5-.5*sin[j]*i/N)
- }
- const bubbles=Array.from({length:9},()=>k.ball(saucer,'#ffce72',0,0,0,.01));
- return (t,level,{x,hit})=>{
-  const radius=.757+.49*(level-.716);
-  surfaceMesh.position.y=level;
-  for(let i=0;i<=N;i++){
-   const r=radius*i/N;
-   for(let j=0;j<=M;j++){
-    const X=r*cos[j],Z=r*sin[j],d=Math.sqrt((X-x)**2+Z*Z);
-    const wave=.032*Math.sin(28*d-8*PI*t)*Math.exp(-3.4*d)-.045*Math.exp(-d*d*190);
-    const h=hit*wave*(1-i/N)+.017*(i/N)**16;
-    p.setXYZ(i*(M+1)+j,X,h,Z)
-   }
-  }
-  p.needsUpdate=true;g.computeVertexNormals();
-  for(let i=0;i<bubbles.length;i++){
-   const bubble=bubbles[i],phase=(2*t+i*.34)%1,r=.063+.124*phase;
-   const size=.018*(1+.28*Math.cos(i))*hit*Math.sin(phase*PI);
-   bubble.position.set(x+r*Math.cos(i*4),level+.021+.044*Math.sin(phase*PI),r*Math.sin(i*4));
-   bubble.visible=size>.0001;bubble.scale.set(size,size*.86,size)
-  }
- }
-}
-function teaBorder(c,w,y,milk,gold,n){
- for(let i=0;i<n;i++){
-  const s=w/n;
-  c.save();c.translate(i*s,y);c.scale(s/32,1);
-  stencil(c,'M0 3Q7 -13 16 -3T32 3',null,gold,2.6);
-  discInk(c,9,4,3.4,milk);discInk(c,24,-4,3.4,milk);c.restore()
- }
-}
-function glazePrint(bowl=false){
- const milk='#fff9ea',gold='#f1bc59';
- return surface(1536,448,(c,w,h)=>{
-  panel(c,0,0,w,h,0,enamel(c,h,'#08255d','#11367f','#0e459b','#0c3781','#031e5a'));
-  for(const side of [0,1]){
-   c.save();if(side){c.translate(0,h);c.scale(1,-1)}
-   for(const [y,H,col] of [[0,37,milk],[37,6,gold],[45,4,milk],[80,3,gold],[86,2,milk]])panel(c,0,y,w,H,0,col);
-   teaBorder(c,w,64,milk,gold,48);c.restore()
-  }
-  const N=bowl?8:6;
-  for(let i=0;i<=N;i++){
-   c.save();c.translate(w*i/N,240);
-   c.scale(6/N,1);teaCotton(c,0,0,.95);
-   c.translate(128,-8);
-   for(const j of [-1,1]){
-    stencil(c,'M0 13C-13 5 -6 -11 0 -24C6 -11 13 5 0 13Z','#ffdd92');
-    c.rotate(PI)
-   }
-   discInk(c,0,0,8,'#f7ead4','#efac38',3);c.restore()
-  }
-  varnish(c,w,h,.025)
- })
-}
-// Reflection of a tall split window and a warm horizon across glazed china.
-// Evaluated in view space, so the highlights travel when the pot tilts.
-function teaGlaze(shader){
- shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
-  vec3 teaview=normalize(vViewPosition);
-  vec3 teaR=reflect(-teaview,normal);
-  float teaEdge=pow(1.-clamp(dot(normal,teaview),0.,1.),3.);
-  vec2 teaWindow=abs((teaR.xy-vec2(-.56,.39))*vec2(1.,.62));
-  float pane=(1.-smoothstep(.135,.17,teaWindow.x))*(1.-smoothstep(.24,.29,teaWindow.y));
-  pane*=smoothstep(.008,.02,teaWindow.x)*smoothstep(.009,.018,teaWindow.y)*smoothstep(.0,.30,teaR.z);
-  float strip=pow(max(0.,dot(teaR,normalize(vec3(.85,.46,-.26)))),35.);
-  outgoingLight+=vec3(.78,.91,1.)*(.29*pane+teaEdge*.165)+vec3(1.,.80,.48)*(.28*strip);
-  #include <opaque_fragment>`)
-}
-function gardenTea(stage,k,art){
- const setting=art.card.setting??0,pouring=setting===2;
- const paper=breakfastPaper(stage,k,art,setting);
- const size=setting?.78:1.47;
- const parent=k.group(stage,setting?.58:-1.925*size,.012,setting?.02:.04);
- parent.scale.setScalar(size);
- const {T,group,obj,torus,cyl,ball,shadow,shine,panel3}=k;
- const blue='#092e77',milk='#fff9ec',gold='gold';
- const pot=group(parent);pot.name='tea-pot';pot.scale.z=.96;
- const glaze=(color,map)=>{
-  const m=new T.MeshPhongMaterial({color,map:map?k.texture(map):null,specular:0x777269,shininess:128,side:T.DoubleSide});
-  m.onBeforeCompile=teaGlaze;m.customProgramCacheKey=()=> 'garden-glaze';return m
- };
- const cobalt=glaze(blue),cream=glaze(milk);
- const bowlPrint=glaze('#fff',glazePrint(true));
- // Catmull–Rom profiles for turning the clay and sweeping a tube.
- function sample(points,u,component){
-  const t=clamp(u)*(points.length-1),i=Math.floor(t),q=t-i;
-  const at=j=>points[Math.max(0,Math.min(points.length-1,i+j))][component];
-  const a=at(-1),b=at(0),c=at(1),d=at(2);
-  return b+.5*q*(c-a+q*(2*a-5*b+4*c-d+q*(-a+3*b-3*c+d)))
- }
- function turn(base,material,profile){
-  const geo=new T.PlaneGeometry(1,1,64,32),{position:p,normal}=geo.attributes;
-  for(let i=0;i<=32;i++){
-   const u=1-i/32,r=sample(profile,u,0),y=sample(profile,u,1);
-   const dr=sample(profile,u+.001,0)-sample(profile,u-.001,0);
-   const dy=sample(profile,u+.001,1)-sample(profile,u-.001,1);
-   const inv=1/Math.hypot(dr,dy);
-   for(let j=0;j<=64;j++){
-    const a=PI*(2*j/64-1),X=Math.sin(a),Z=Math.cos(a);
-    p.setXYZ(i*65+j,r*X,y,r*Z);
-    normal.setXYZ(i*65+j,X*dy*inv,-dr*inv,Z*dy*inv)
-   }
-  }
-  return obj(base,geo,material,0,0,0)
- }
- // Vary the cross section as the porcelain flows out of the belly. The
- // outer gold stripe follows the sweep; the flared rim has a real bore.
- function sweep(pts,width,spout){
-  const tube=new T.PlaneGeometry(1,1,28,48),pos=tube.attributes.position;
-  for(let i=0;i<=48;i++){
-   const u=i/48,x=sample(pts,u,0),y=sample(pts,u,1),r=width(u);
-   const dx=sample(pts,u+.001,0)-sample(pts,u-.001,0);
-   const dy=sample(pts,u+.001,1)-sample(pts,u-.001,1);
-   const inv=r/Math.hypot(dx,dy);
-   for(let j=0;j<=28;j++){
-    const a=PI*j/14;
-    pos.setXYZ(i*29+j,x-dy*inv*Math.cos(a),y+dx*inv*Math.cos(a),-r*Math.sin(a)*(spout?1:1.18))
-   }
-  }
-  tube.computeVertexNormals();
-  const art=surface(384,512,(c,w,h)=>{
-   const base=spout?'#fffae9':'#113878';
-   panel(c,0,0,w,h,0,base);
-   for(const offset of [0,w/2,w]){
-    panel(c,offset-5,0,10,h,0,'#dc9a30');
-    panel(c,offset-1,0,2.3,h,0,'#fff2ac')
-   }
-   for(const side of [0,1]){
-    c.save();if(side){c.translate(0,h);c.scale(1,-1)}
-    const depth=spout?(side?208:67):85;
-    panel(c,0,0,w,depth,0,spout?blue:milk);
-    panel(c,0,depth-12,w,7,0,'#e8ac53');panel(c,0,depth+3,w,3,0,'#b18d4c');
-    if(spout&&side)for(let j=0;j<6;j++){
-     c.save();c.translate(j*64,depth-18);c.scale(.78,-1);
-     stencil(c,'M0 0Q-56 23 0 92Q56 23 0 0Z',milk,'#ebc366',4);
-     stencil(c,'M0 7Q-23 43 0 55Q23 43 0 7Z',blue);c.restore()
-    }
-    c.restore()
-   }
-  });
-  return obj(pot,tube,glaze('#ffffff',art),0,0,0)
- }
- if(setting){
- const porcelain=glaze('#fff',glazePrint());
- sweep([[-.67,.667],[-1.028,.797],[-1.42,.865],[-1.745,.719],[-1.845,.425],[-1.73,.057],[-1.438,-.245],[-1.04,-.515]],
-  u=>.104+.079*(Math.exp(-u*10)+Math.exp(-(1-u)*11))+.011*Math.sin(PI*u*2),false);
- sweep([[.82,-.316],[1.197,-.247],[1.49,-.035],[1.638,.295],[1.786,.597],[1.995,.787],[2.233,.854]],
-  u=>.104+.34*(1-u)**2.05+.053*cue(u,.79,1),true);
- const lip=group(pot,2.233,.854,0);lip.name='tea-lip';lip.rotation.z=-1.297;
- torus(lip,gold,0,0,0,.137,.02);
- turn(lip,cream,[[.121,-.105],[.115,-.04],[.121,.005]]);
- cyl(lip,'#391a0d',0,-.055,0,.116,.002);
- // Lower, rounded shoulder, rolled rim, fine gold foot and a turned lid.
- turn(pot,porcelain,[[.64,-.926],[.97,-.795],[1.211,-.53],[1.301,-.216],[1.282,.085],[1.147,.377],[.92,.628],[.738,.749]]);
- turn(pot,cream,[[.716,.726],[.715,.83],[.783,.902],[.784,.928]]);
- torus(pot,gold,0,.775,0,.724,.019);torus(pot,gold,0,.926,0,.786,.024);
- cyl(pot,cream,0,-.956,0,.696,.122,.634);
- torus(pot,gold,0,-.986,0,.687,.021);torus(pot,cobalt,0,-.923,0,.658,.026);
- turn(pot,cobalt,[[.746,.946],[.758,.974],[.708,1.012],[.617,1.07],[.423,1.146],[.165,1.186],[.005,1.198]]);
- torus(pot,gold,0,.982,0,.751,.019);
- torus(pot,cream,0,1.082,0,.573,.021);
- torus(pot,gold,0,1.115,0,.512,.014);
- turn(pot,cream,[[.219,1.168],[.195,1.212],[.118,1.236],[.104,1.282],[.17,1.34]]);
- torus(pot,gold,0,1.209,0,.198,.017);
- ball(pot,cobalt,0,1.386,0,.203,.129,.203);
- torus(pot,gold,0,1.399,0,.202,.017);
- ball(pot,gold,0,1.514,0,.065,.031,.065);
- }
- const saucer=group(parent,1.925,0,-.27);
- cyl(saucer,cream,0,.037,0,.736,.065);
- turn(saucer,cream,[[.003,.063],[.73,.062],[.958,.08],[1.087,.113],[1.113,.158],[1.073,.17],[.87,.131],[.61,.113],[.004,.114]]);
- torus(saucer,gold,0,.164,0,1.112,.017);
- torus(saucer,cobalt,0,.151,0,.982,.025);
- torus(saucer,gold,0,.133,0,.866,.009);
- cyl(saucer,cobalt,0,.188,0,.389,.137,.338);
- torus(saucer,gold,0,.147,0,.38,.019);
- turn(saucer,bowlPrint,[[.326,.229],[.485,.278],[.667,.412],[.779,.591],[.84,.744],[.898,.963]]);
- torus(saucer,gold,0,.96,0,.884,.021);
- turn(saucer,cream,[[.547,.442],[.689,.613],[.777,.78],[.858,.962]]);
- const drink=teaBowl(saucer,k),jet=pouring?teaJet(parent,k):null;
- const foot=shadow(parent,-1.21,.002,-.27,3.4,2.34,.85);
- shadow(parent,1.925,.004,-.27,3,2.48,.98);
- shadow(saucer,0,.119,0,1.99,1.83,.68);
- const butterfly=group(stage);butterfly.name='tea-butterfly';
- const wingPrint=surface(126,160,teaWing);
- const wings=[-1,1].map(side=>{
-  const o=printedCut(k,butterfly,wingPrint,0,.069,0,.38*side,.49);
-  return o
- });
- const vapor=surface(148,340,c=>{
-  const wisp='M75 338C142 232 -22 224 69 132Q106 96 65 10';
-  c.filter='blur(8px)';stencil(c,wisp,null,'#fffdf0ae',15);
-  c.filter='blur(2px)';stencil(c,wisp,null,'#fffef46e',6)
- });
- const wisps=Array.from({length:6},(_,i)=>{
-  const mat=new T.MeshBasicMaterial({map:k.texture(vapor),transparent:true,depthWrite:false,side:T.DoubleSide});
-  const o=panel3(parent,mat,0,0,-.19+i*.03,.48,1.36,false);
-  return o
- });
- const glint=shine(saucer,.72,.978,.51,.49);
- const sun=shine(stage,1.25,4.40,-1.45,1.72);
- return (t,lights,power=0,r)=>{
-  const a=t*PI/6,pose=pouring?brewPose(t,power):brewPose(0);
-  paper(t,lights,power,r,pose.lift);
-  pot.position.set(pose.x,pose.y,-.27);
-  pot.rotation.z=-pose.angle;
-  if(setting===1){
-   pot.position.set(-1.241,1.031,-.321);
-   pot.rotation.y=-.103+.063*Math.sin(a*2)+.21*power
-  }
-  foot.visible=setting>0;
-  foot.material.opacity=.9-.62*pose.lift;
-  foot.position.x=pose.x;
-  if(pouring)drink(t,pose.level,jet(pose,t,power));
-  else drink(t,.82+.008*Math.sin(4*a),{hit:.12+.8*power,x:.18*Math.sin(2*a)});
-  for(let i=0;i<6;i++){
-   const o=wisps[i],u=(t/3+i/6)%1;
-   o.position.y=1.36+u*1.13+power*.27;
-   o.position.x=1.92+.22*Math.cos(a*4+3*i)+.25*u;
-   o.rotation.z=.26*Math.sin(a*4+i);
-   o.scale.x=.42+.27*u+.21*power;
-   o.material.opacity=lights*(.83+.17*power)*Math.sin(PI*u)**2
-  }
-  butterfly.position.set((setting===2?1.12:0)+.891*Math.sin(2*a)+.21*Math.sin(4*a),3.91+.414*Math.cos(5*a)+.44*power,.22+.32*Math.sin(3*a));
-  butterfly.rotation.z=.3*Math.sin(4*a)-.32*Math.cos(2*a);
-  const hinge=.7+.57*Math.sin(30*a);
-  for(let i=0;i<2;i++){
-   const sign=2*i-1;
-   wings[i].rotation.y=-sign*hinge;
-   wings[i].position.x=.19*sign*Math.cos(hinge);
-   wings[i].position.z=.19*Math.sin(hinge);
-  }
-  glint.material.opacity=lights*(.77*(.5+.5*Math.cos(4*a))**6+.23*power);
-  sun.material.opacity=lights*(.34+.1*Math.cos(2*a)+.53*power)
- }
-}
-makers.teatime=gardenTea;
 
 'use strict';
 // Airmail. Cut-paper clouds cross two layers of sunlit ridges. The same
@@ -10036,7 +9580,6 @@ makers.moon=moonCradle;
 'use strict';
 // The same miniature is printed on the closed cover and animated in Canvas.
 const keepsakes={
- 20:{sky:teaSky,badge:teaBadge},
  21:{sky:airSky,badge:airBadge},
  22:{sky:moonSky,badge:moonBadge}
 };
@@ -10049,7 +9592,7 @@ function keepsakeJacket(card){
   window.roundRect(168,67,1176,619,[302,302,68,68]);
   c.save();c.clip(window);
   c.save();c.translate(168,67);c.scale(1176/1140,619/850);art.sky(c,1140,850);c.restore();
-  art.badge(c,756,685,621,card.id===20?3.6:1.12,0,card.setting);
+  art.badge(c,756,685,621,1.12,0);
   c.restore();
   c.lineWidth=17;c.strokeStyle='#955622';c.stroke(window);
   c.lineWidth=6;c.strokeStyle=foil;c.stroke(window);
@@ -10061,12 +9604,8 @@ function keepsakeJacket(card){
 }
 function keepsakeFloor(c,w,h,id){
  const p=editions[id];
- c.fillStyle=id===20?'#134670':id===21?'#569caf':'#483885';c.fillRect(0,0,w,h);
+ c.fillStyle=id===21?'#569caf':'#483885';c.fillRect(0,0,w,h);
  for(let x=-45;x<w+45;x+=90){
-  if(id===20){
-   teaCotton(c,x,92,.31);
-   star(c,x+45,90,12,foil,8)
-  }
   if(id===21){
    c.fillStyle=x%180===45?'#ba3034':p.leather;
    c.beginPath();c.moveTo(x,0);c.lineTo(x+44,0);c.lineTo(x+162,h);c.lineTo(x+118,h);c.fill()
@@ -10075,7 +9614,6 @@ function keepsakeFloor(c,w,h,id){
  }
  for(const y of [0,h-27]){
   panel(c,0,y,w,27,0,p.leather,foil,3);
-  if(id===20)for(let x=12;x<w;x+=30)star(c,x,y+13,9,foil,8)
  }
  varnish(c,w,h,.06)
 }
